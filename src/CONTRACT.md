@@ -374,6 +374,7 @@ PNG 이름은 `L9-05.png`, `L10-05.png`, `L11-105` 없음(최대 88). 한 자리
 ### 8.4 움직이는 그림 (§7 규약 그대로)
 | 이름 | 내용 | 문서 |
 |---|---|---|
+| dfs_three_colors | L9 p.24–38 미로 예제 그대로: 7 정점 그래프에서 탐험가가 s→a→b→c→d 로 들어가며 주황, 막히면 초록(d, e, c, b, a, f, s 순), 빨간 실 = 현재 경로, 오른쪽에 call stack·finish 순서 (19초) | `DFS 세 가지 색` |
 | dfs_parenthesis | DFS 가 내려가며 정점에 "(" start, 올라오며 ")" finish 가 찍히고, 아래 시간축에 괄호가 중첩된 구간으로 그려짐 → "중첩 or 분리, 엇갈림 없음" | `parenthesis theorem`, `DFS` |
 | bfs_wave | 시작점에서 물결처럼 $L_1, L_2, L_3$ 가 퍼짐 → 같은 layer 안 edge 가 빨갛게 → "odd cycle" | `BFS`, `bipartite graph` |
 | topo_finish_order | DAG 위 DFS 가 끝나는 정점을 리스트 앞에 차례로 끼워 넣음 → 완성 리스트가 왼→오 모든 화살표 방향과 일치 | `topological sort`, `DAG` |

@@ -12,6 +12,8 @@ L9 p.23–38 범례:
 * '''Been there, have explored all the paths out''' → all done (BLACK)
 {/def}
 
+[[anim:dfs_three_colors|L9 p.24–38 미로 예제 그대로. 주황 정점 줄(오른쪽 call stack)과 빨간 실이 늘 같은 것을 가리키는지, 초록이 되는 순서(d, e, c, b, a, f, s)를 확인하자]]
+
 {|
 ! 슬라이드 색 || 코드 (p.67) || CLRS || 언제 바뀌나 || 시각
 |-
