@@ -2213,7 +2213,7 @@ body.bed #intro .ibody { font-size: 19px; }
   /* ---------- review hub ---------- */
   function renderReview() {
     var cd = CUR, now = Date.now(), due = D.dueCount(cd.items, cd.st, now), seen = cd.items.filter(function (it) { return cd.st[it.id] && cd.st[it.id].n; }).length;
-    var mis = D.mistakes(cd.log, now, 7), tags = D.weakTags(cd.items, cd.st, 2).filter(function (t) { return t.acc < 1; }).slice(0, 8);
+    var mis = D.mistakes(cd.log, now, 7).filter(function (m) { return cd.byId[m.id]; }), tags = D.weakTags(cd.items, cd.st, 2).filter(function (t) { return t.acc < 1; }).slice(0, 8);
     var hn = heartsNow();
     var mixDue = 0; ORDER.forEach(function (c) { mixDue += D.dueCount(DATA[c].items, DATA[c].st, now); });
     var root = h('div', { class: 'page' },
@@ -2245,7 +2245,7 @@ body.bed #intro .ibody { font-size: 19px; }
     setView(root);
   }
   function renderMistakes() {
-    var cd = CUR, mis = D.mistakes(cd.log, Date.now(), 7);
+    var cd = CUR, mis = D.mistakes(cd.log, Date.now(), 7).filter(function (m) { return cd.byId[m.id]; }); // 내린 단원(퀴즈 끝난 과제)의 옛 오답은 건너뜀
     var root = h('div', { class: 'page' },
       h('div', { class: 'ptop' }, h('button', { class: 'back', onclick: function () { go('review'); } }, '‹ 복습'), h('h2', null, '오답 노트')),
       courseChips(renderMistakes),
