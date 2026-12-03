@@ -1,0 +1,47 @@
+key: clique
+title: clique — 안의 모든 두 정점이 서로 이어진 정점 집합
+category: 18강 NP-completeness · 총정리, 용어
+---
+{def}
+무방향 그래프 G = (V, E) 의 '''clique''' 는 정점 부분집합 $V' \subseteq V$ 중, $V'$ 안의 '''모든 두 정점 사이에 간선이 있는''' 것이다. 크기는 $\lvert V' \rvert$.
+* 최적화 버전: 가장 큰 clique 를 찾아라.
+* 결정 버전(CLIQUE): G 에 크기 k 인 clique 가 있는가?
+{/def}
+12/3 수업(36:15–)에 나왔다. 전사에는 "Q-click", "click queue", "QlikView" 로 찍혀 있다.
+
+{analogy}
+🎭 단톡방에 초대할 친구 고르기. 고른 사람끼리 '''전부''' 서로 아는 사이여야 한다. 한 쌍이라도 모르는 사이면 clique 가 아니다. 크기 k 인 이런 무리가 있느냐가 CLIQUE 문제다.
+{/analogy}
+
+== 작은 예 ==
+<pre class="ascii">
+  a ─── b
+  │ ╲   │
+  │   ╲ │
+  d     c
+</pre>
+간선 a–b, a–c, a–d, b–c. {a, b, c} 는 세 쌍 a–b, a–c, b–c 가 다 있으니 크기 3 인 clique(삼각형)다. {a, b, d} 는 b–d 가 없어서 아니다. 크기 4 인 clique 는 없다. 그래서 "k = 3 인가?" 는 yes, "k = 4 인가?" 는 no 다.
+
+== 결정 버전으로 최적화 버전 풀기 ==
+교수: "Using the decision problem, we can solve the optimization problem." k = n, n−1, … 로 줄여 가며 결정 버전을 물어보다가 처음 yes 가 나오는 k 가 최대 clique 의 크기다. 최대 n 번 부르니, 결정 버전이 다항 시간이면 최적화 버전도 다항 시간이다.
+
+== NP 에 있다 ==
+certificate 는 정점 k 개다. 그중 모든 쌍 $\binom{k}{2}$ 개에 대해 간선이 있는지 확인한다. 인접 행렬이면 $O(k^2)$ 이다. 교수: "a verifier that verifies that for all pairs of vertices there exists an edge in E."
+
+== NP-complete 다 ==
+3-CNF-SAT 를 CLIQUE 로 다항 시간에 환원할 수 있어서 NP-complete 다 → [[3-CNF-SAT에서 CLIQUE로 환원]]. 그래서 k 가 입력의 일부일 때 빠른 알고리즘은 알려져 있지 않다.[* k 가 3 처럼 고정된 상수면 이야기가 다르다. 정점 k 개 조합을 다 보는 $O(n^k k^2)$ 가 다항이다. 어려운 건 k 가 n 에 따라 커질 수 있을 때다. knapsack 의 [[pseudo-polynomial]] 과 비슷하게 "무엇을 입력 크기로 보느냐" 가 중요하다.]
+
+== 비슷한 이름과 구분 ==
+[[independent set]] 은 반대다. 고른 정점끼리 간선이 '''하나도''' 없어야 한다. 그래프의 여집합(있던 간선은 지우고 없던 간선은 긋기)을 만들면 clique 와 independent set 이 서로 바뀐다. L13 에서 일반 그래프의 independent set 이 NP-complete 라 tree 로 제한했던 것([[트리의 maximal independent set]])과 같은 이유다.
+
+{mini}
+# 위 작은 예에 간선 b–d 를 더하면 가장 큰 clique 는?
+# 정점 5 개짜리 완전 그래프에서 크기 3 인 clique 는 몇 개인가?
+{/mini}
+{answer}
+# c–d 가 없으니 {a,b,c,d} 는 아니다. {a,b,c} 와 {a,b,d} 가 크기 3 이고 최대다.
+# 모든 3 개 조합이 clique 라 $\binom{5}{3} = 10$ 개.
+{/answer}
+
+== 관련 문서 ==
+* [[3-CNF-SAT에서 CLIQUE로 환원]] · [[NP-complete와 NP-hard]] · [[independent set]] · [[undirected graph]] · [[L18 NP-completeness]]

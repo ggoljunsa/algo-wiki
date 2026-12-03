@@ -1,0 +1,47 @@
+key: SAT와 3-CNF-SAT
+title: SAT와 3-CNF-SAT — 논리식을 참으로 만드는 값이 있는가
+category: 18강 NP-completeness · 총정리, 용어
+---
+{def}
+'''SAT (satisfiability problem)''': 변수 $x_1, \dots, x_n$ 과 ∧, ∨, ¬ 로 만든 논리식 φ 가 주어질 때, 각 변수에 true/false 를 넣어 φ 를 true 로 만드는 배정(satisfying assignment)이 있는가?
+'''CNF''': clause 들을 AND 로만 잇고, 각 clause 안은 literal($x_i$ 또는 $\neg x_i$)을 OR 로만 이은 식.
+'''3-CNF''': 모든 clause 가 literal 을 '''정확히 3 개''' 가진 CNF. 3-CNF 식이 satisfiable 한지 묻는 문제가 '''3-CNF-SAT''' 다.
+{/def}
+12/3 수업 21:14–35:59 에 나왔다. 교수는 Circuit-SAT 가 "the first problem that is known to be NP-complete" 이고, SAT 와 3-CNF-SAT 가 그 뒤를 잇는다고 했다.
+
+== 예 ==
+$$\phi = (x_1 \lor \neg x_2 \lor \neg x_3) \land (\neg x_1 \lor x_2 \lor x_3) \land (x_1 \lor x_2 \lor x_3)$$
+clause 3 개, 각각 literal 3 개라 3-CNF 다. 식 전체가 참이려면 clause 마다 참인 literal 이 하나 이상 있어야 한다. 8 가지 배정 중 $(x_1,x_2,x_3)$ = (F,F,T), (F,T,F), (T,F,T), (T,T,F), (T,T,T) 다섯 개가 만족시킨다. (F,F,F) 는 셋째 clause 를, (F,T,T) 는 첫째를, (T,F,F) 는 둘째를 거짓으로 만든다.
+
+{analogy}
+🎭 단체 회식 메뉴 정하기. 사람마다 "회 아니면 고기 아니면 비빔밥이면 괜찮다" 처럼 조건을 하나씩(clause) 낸다. 모두의 조건을 동시에 만족하는 메뉴 조합(배정)이 있는지 묻는 게 SAT 다. 조건이 두 개짜리뿐이면 쉽게 풀리지만, 세 개짜리가 섞이면 갑자기 어려워진다.
+{/analogy}
+
+== NP 에 있다 ==
+배정 하나를 받으면 식에 넣어 계산만 하면 된다. 식 길이에 비례하는 시간이라 SAT 와 3-CNF-SAT 는 NP 에 있다. 반대로 찾는 것은 $2^n$ 가지를 다 해 보는 것 말고 다항 시간 방법이 알려져 있지 않다.
+
+== 2 와 3 의 차이 ==
+교수: "Interestingly, 2-CNF is in P class. But 3-CNF is NP-complete." clause 당 literal 이 2 개면 다항 시간에 풀린다.[* 2-CNF 의 $(a \lor b)$ 를 함의 $\neg a \Rightarrow b$, $\neg b \Rightarrow a$ 두 개로 바꿔 방향 그래프를 만들면, 어떤 x 와 ¬x 가 같은 [[strongly connected component]] 에 있을 때만 불가능하다. L10 의 SCC 알고리즘 한 번이면 된다.]
+
+== CNF → 3-CNF (satisfiability 를 지키며) ==
+* literal 이 3 개보다 적으면 복사한다: $(x \lor y) \to (x \lor y \lor y)$, $(x) \to (x \lor x \lor x)$. OR 안의 복사는 값을 바꾸지 않는다.
+* 3 개보다 많으면 새 변수로 자른다: $(\ell_1 \lor \ell_2 \lor \dots \lor \ell_k) \to (\ell_1 \lor \dots \lor \ell_{k-2} \lor y) \land (\neg y \lor \ell_{k-1} \lor \ell_k)$. 왼쪽이 아직 길면 반복한다.
+<pre class="txt">
+(x1 ∨ x2 ∨ x3 ∨ x4 ∨ x5 ∨ x6)
+→ (x1 ∨ x2 ∨ x3 ∨ x4 ∨ y3) ∧ (¬y3 ∨ x5 ∨ x6)
+→ (x1 ∨ x2 ∨ x3 ∨ y2) ∧ (¬y2 ∨ x4 ∨ y3) ∧ (¬y3 ∨ x5 ∨ x6)
+→ (x1 ∨ x2 ∨ y1) ∧ (¬y1 ∨ x3 ∨ y2) ∧ (¬y2 ∨ x4 ∨ y3) ∧ (¬y3 ∨ x5 ∨ x6)
+</pre>
+$y$ 는 "앞쪽 literal 이 전부 거짓이면 true" 로 두면 된다. 그러면 원래 clause 가 참일 때 잘린 조각이 모두 참이다. 거꾸로 조각이 모두 참이면, y 가 true 든 false 든 원래 literal 중 하나는 참이다. 자세한 두 방향 논증은 [[L18 NP-completeness]] 의 "CNF 를 3-CNF 로 바꾸기" 절에 있다.
+
+{mini}
+# $(x_1 \lor x_2 \lor x_3 \lor x_4 \lor x_5)$ 를 3-CNF 로 바꾸라.
+# 위 예의 φ 에 (T,F,F) 를 넣으면 어느 clause 가 거짓인가?
+{/mini}
+{answer}
+# $(x_1 \lor x_2 \lor y_1) \land (\neg y_1 \lor x_3 \lor y_2) \land (\neg y_2 \lor x_4 \lor x_5)$. literal 5 개 → clause 3 개, 새 변수 2 개.
+# 둘째 clause $(\neg x_1 \lor x_2 \lor x_3)$ = F ∨ F ∨ F.
+{/answer}
+
+== 관련 문서 ==
+* [[3-CNF-SAT에서 CLIQUE로 환원]] · [[NP-complete 증명 레시피]] · [[P와 NP]] · [[L18 NP-completeness]]

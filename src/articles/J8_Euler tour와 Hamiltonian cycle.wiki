@@ -1,0 +1,44 @@
+key: Euler tour와 Hamiltonian cycle
+title: Euler tour와 Hamiltonian cycle — 간선을 한 번씩 vs 정점을 한 번씩
+category: 18강 NP-completeness · 총정리, 용어
+---
+{def}
+'''Euler tour''': 그래프의 '''모든 간선을 정확히 한 번씩''' 지나 제자리로 돌아오는 cycle. 정점은 여러 번 들러도 된다. → P (다항 시간).
+'''Hamiltonian cycle''': '''모든 정점을 정확히 한 번씩''' 들러 제자리로 돌아오는 cycle. 안 쓰는 간선이 있어도 된다. → NP-complete.
+{/def}
+12/3 수업(19:27–21:00)에서 교수가 P vs NP 를 설명하며 든 쌍이다. "Euler tour is finding a [cycle] that traverses each edge exactly once. In this case we can visit a vertex multiple times, but travel each edge only once. … Hamiltonian is opposite." 그리고 "this simple difference makes a huge difference" 라고 했다.
+
+{analogy}
+🎭 Euler tour 는 눈 오는 날 제설차다. 모든 '''도로'''를 한 번씩 밀어야 하고, 교차로는 몇 번 지나도 상관없다. Hamiltonian cycle 은 택배 기사다. 모든 '''집'''을 한 번씩 들러야 하고, 어떤 도로를 안 지나가도 상관없다.
+{/analogy}
+
+== 왜 하나는 쉽고 하나는 어려운가 ==
+Euler tour 는 있는지 없는지를 간단한 조건 하나로 판정한다. 무방향 그래프면 "간선이 있는 정점들이 연결돼 있고, 모든 정점의 degree 가 짝수" 일 때만 있다. 들어온 간선으로 나가야 하니 정점마다 간선이 짝을 이뤄야 하기 때문이다. 이 조건은 $O(n+m)$ 에 확인되고, 실제 경로도 $O(m)$ 에 만든다.[* 1736년 Euler 가 쾨니히스베르크의 다리 일곱 개를 한 번씩 건너는 길이 없음을 이 홀짝 논증으로 보였다. 그래프 이론의 시작으로 꼽힌다.]
+
+Hamiltonian cycle 에는 이런 판정 조건이 알려져 있지 않다. 정점 순서를 하나 받으면 확인은 쉽지만(NP), 찾는 것은 사실상 순서를 하나씩 시도하는 방법밖에 없다. L9 의 exact traversal("현풍에서 모든 배달지를 한 번씩만 들르는 경로", L9 p.78)에서 DFS 로 시도하고 막히면 되돌아가는 방법만 소개된 이유다.[* 이름은 1857년 William Rowan Hamilton 이 정십이면체의 꼭짓점 20 개를 한 번씩 도는 퍼즐 "Icosian game" 을 만든 데서 왔다.]
+
+== 같은 계열의 다른 쌍 ==
+{|
+! P || NP-complete (또는 NP-hard)
+|-
+| Euler tour (간선 한 번씩) || Hamiltonian cycle (정점 한 번씩)
+|-
+| shortest simple path || [[longest simple path]]
+|-
+| 2-CNF-SAT || 3-CNF-SAT ([[SAT와 3-CNF-SAT]])
+|-
+| 모든 정점을 가장 싸게 잇기: [[minimum spanning tree]] || Traveling Salesman: 결정 버전 NP-complete, 최적화 버전 NP-hard
+|}
+NP 단원 마지막 그림의 정리는 "Hamiltonian path 는 NP-complete, Traveling Salesman 은 NP-hard" 였다.
+
+{mini}
+# 정점 4 개 cycle a–b–c–d–a 에 대각선 a–c 를 더한 그래프에 Euler tour 가 있나? Hamiltonian cycle 은?
+# Hamiltonian cycle 이 NP 에 있음을 보이는 확인 알고리즘을 두 줄로.
+{/mini}
+{answer}
+# degree 가 a 3, b 2, c 3, d 2 라 홀수 정점이 있어 Euler tour 는 없다. Hamiltonian cycle 은 a–b–c–d–a 가 있다.
+# 받은 순서에 모든 정점이 정확히 한 번 나오는지 센다. 이웃한 두 정점과 마지막→첫 정점 사이에 간선이 있는지 본다. $O(n+m)$.
+{/answer}
+
+== 관련 문서 ==
+* [[P와 NP]] · [[NP-complete와 NP-hard]] · [[longest simple path]] · [[DFS]] · [[L18 NP-completeness]]

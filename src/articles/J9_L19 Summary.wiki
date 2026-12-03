@@ -1,0 +1,143 @@
+key: L19 Summary
+title: L19 Summary — 한 학기 19강을 한 번에 훑기
+category: 18강 NP-completeness · 총정리, 메인
+---
+{info}
+12/3 마지막 수업의 후반 24분(녹음 `1203_29_컴알_2부.txt`)과 `L19 _ Summary.pdf`(57쪽)로 썼다. 이 문서의 p.N 은 '''PDF 쪽 번호 = 그림 파일 번호'''다. 슬라이드 왼쪽 아래 인쇄 번호는 원래 덱에서 가져온 번호라 들쭉날쭉하다(p.12 = 인쇄 14, p.44 = 인쇄 53, p.56 = 인쇄 65). 교수는 이 덱을 아주 빠르게 넘겼고, NP 부분(p.44–47)은 "we covered today, so just skip" 이라며 건너뛰었다. 그 내용은 [[L18 NP-completeness]] 에 있다.
+{/info}
+
+== 시험 공지부터 ==
+p.3 한 장에 기말 정보가 있다. '''Final 12/8 (Tues.) 13:00 ~ 14:30, E7 242.''' 교수는 2부를 시작하자마자 영어로 공지했다. 다음 주 출장이라 시험에 오지 못하고, 이 수업이 마지막으로 보는 자리이며, 조교가 시험장에 있으니 질문은 조교에게 하라는 것이다. 수업 맨 끝에는 한국어로 범위를 말했다. "기말고사 범위는 중간고사 이후부터 할 거고요." 자세한 것은 [[시험 정보]] 에 있다.[* 같은 날 1부 맨 앞에서 HW4 발표 투표 결과도 발표했다. 1등 25팀, 2등 26팀.]
+
+== 무엇을 배웠나: 지도 한 장 ==
+p.5 의 목차가 한 학기의 지도다. Algorithmic Analysis → Divide and Conquer → Randomized Algorithms → Tree Algorithms → Graph Algorithms → Dynamic Programming → Greedy Algorithms → Advanced Algorithms → NP-Completeness. 교수는 이걸 이렇게 묶었다. 앞부분에서 분석 도구와 설계 방식(분할 정복, 무작위)을 배우고, 자료구조로 넘어가 dictionary 연산(삽입·삭제·검색)을 worst case 나 average case 로 얼마나 빠르게 할 수 있는지 봤다. 중간고사 뒤에는 그래프 알고리즘(BFS, DFS, 최단경로, minimum spanning tree, cut, max flow)으로 갔고, 그 과정에서 두 가지 설계 방식 dynamic programming 과 greedy 를 배웠다. 마지막이 NP-completeness 다.
+
+p.8–9 는 첫 수업의 목표를 다시 꺼낸다. 알고리즘은 "a sequence of computational procedures that transform the input into the output" 이고, 설계와 분석은 "go hand-in-hand" 다. 그리고 매번 던진 두 질문이 있다. "Does an algorithm actually work?"(correctness) 와 "Is it fast? Can I do better?"(효율, 하한, 최적성). 교수는 2부에서 이 두 질문을 수업 내내 몇 번이나 했는지 기억하냐고 물었다. 위키의 [[두 가지 질문]] 문서가 바로 그것이다.
+
+== 중간고사 범위 다시 보기 (p.10–16) ==
+* '''분석 도구'''(p.10). 입력이 주어졌을 때 worst-case 로 보고, [[Big-O]] 로 쓴다. $T(n) = O(f(n)) \iff \exists c, n_0 > 0 \text{ s.t. } \forall n \ge n_0,\ 0 \le T(n) \le c \cdot f(n)$. 교수는 insertion sort 처럼 코드를 주고 분석하는 것에서 시작했다고 돌아봤다 → [[L1 Algorithmic Analysis I]], [[L2 Algorithmic Analysis II]].
+* '''분할 정복'''(p.11). [[mergesort]] 와 [[select]]. 재귀 알고리즘은 [[점화식]]을 세우고 [[master method]] 나 [[substitution method]] 로 푼다. 슬라이드의 요다가 "Useful shortcut, the master method is." 라고 말한다.
+* '''무작위'''(p.12). [[randomized quicksort]] 는 입력이 최악이어도 입력이 정해진 '''뒤에''' 동전을 던진다. "Always correct, usually fast." 이런 것이 '''Las Vegas''' 알고리즘이다. 교수는 무작위성의 힘을 "worst case 입력에서도 실행마다 시간이 달라지니 평균을 끌어올린다" 로 설명했다 → [[Las Vegas와 Monte Carlo]].
+* '''정렬의 하한'''(p.13). "Can we do better?" [[radix sort]] 는 작은 정수면 $O(n)$ 이다. 비교 기반으로는 [[decision tree]] 로 증명한 [[Ω(n log n) 하한]] 을 넘을 수 없다.
+* '''BST'''(p.14–15). 정렬 배열은 검색 $O(\log n)$ 에 삽입·삭제 $O(n)$, 연결 리스트는 반대로 검색 $O(n)$ 에 삽입·삭제 $O(1)$ 이다. self-balancing BST 는 셋 다 $O(\log n)$ → [[red-black tree]].
+* '''해시'''(p.16). 버킷과 해시 함수. "Choose h randomly from a universal hash family. It's better if the hash family is small!" 교수는 결정론적 해시 함수의 한계에서 균등 무작위 함수, 그리고 [[universal hash family]] 로 간 흐름을 짚었다.
+
+== 그래프 (p.17–25) ==
+p.18 Recap 이 정리한 것: [[DFS]] 는 [[topological sort]], BST 의 in-order 순회, exact traversal, [[strongly connected component]] 에 쓰고, [[BFS]] 는 무가중치 최단경로와 [[bipartite graph]] 판정에 쓴다. 둘 다 그래프를 탐색하고 connected component 를 찾는 데 쓴다. 교수는 DFS 의 start time 과 finish time 에서 나온 성질(간선 u→v 면 u 의 finish 가 더 크다, p.21)이 topological ordering 과 SCC 를 찾는 데 둘 다 효과적이었다고 짚었다. SCC 알고리즘(p.23)은 DFS → 간선 뒤집기 → finish time 역순으로 DFS 다시, $O(n+m)$ → [[SCC 알고리즘]].
+
+== 최단경로 넷: BFS, Dijkstra, Bellman-Ford, Floyd-Warshall ==
+교수가 2부에서 가장 길게 말한 곳이다. "BFS 와 Dijkstra, Bellman-Ford, Floyd-Warshall 을 비교해 봅시다."
+[[img:L19-27.png|p.27 — 각 알고리즘의 (+)와 (−). Dijkstra 의 마지막 (−)가 "very centralized" 다|medium]]
+위 그림을 표로 옮기면 이렇다.
+{|
+! 알고리즘 || 문제 || 음수 간선 || 시간 || 설계 방식
+|-
+| [[BFS]] || 한 점 출발, 무가중치 || (가중치 없음) || $O(n+m)$ || 탐색
+|-
+| [[Dijkstra]] || 한 점 출발 || 안 됨 || $O(n\log n + m)$ (Fibonacci heap) || greedy, centralized
+|-
+| [[Bellman-Ford]] || 한 점 출발 || 됨, [[negative cycle]] 도 찾음 || $O(nm)$ || DP, distributed
+|-
+| [[Floyd-Warshall]] || 모든 쌍(APSP) || 됨, negative cycle 도 찾음 || $O(n^3)$ || DP
+|}
+교수의 설명을 순서대로 옮긴다.
+* Dijkstra 는 greedy 이고, Bellman-Ford 는 dynamic programming 이다.
+* Dijkstra 는 음수 간선 가중치가 있으면 안 된다. Bellman-Ford 는 되지만 Dijkstra 보다 덜 효율적이다. Floyd-Warshall 도 음수 간선이 있어도 되고 negative cycle 을 찾을 수 있다.
+* Dijkstra 는 centralized 다. 정점 전체를 지켜보며 다음에 누구를 갱신할지 골라야 하니까, "once an edge is updated its weight, we should run the Dijkstra algorithm from scratch." Bellman-Ford 는 정점마다 이웃 정보만 쓰는 distributed 방식이라, 간선 무게가 바뀌어도 계속 돌리면 바뀐 값이 이웃을 따라 반영된다.[* 그래서 실제 인터넷 라우팅에서 Dijkstra 는 링크 상태를 전부 모으는 OSPF 로, Bellman-Ford 는 이웃끼리 거리표를 주고받는 RIP 으로 쓰인다 → [[OSPF와 RIP]].]
+
+[[img:L19-28.png|p.28 — 위 빨간 상자가 Bellman-Ford, 아래 노란 상자가 Dijkstra. 파란 갱신 식 한 줄이 똑같다|large]]
+위 그림의 두 상자에서 파란 줄 $d[v] \leftarrow \min(d[v],\ d[u] + w(u,v))$ 가 똑같다. 교수: "이는 동일한 업데이트 룰을 사용합니다. 하지만 다른 점은, Dijkstra 는 업데이트할 노드를 단 하나 선택하고, Bellman-Ford 는 모든 노드를 업데이트한다." 빨간 화살표의 문구도 같은 말이다. "Instead of picking u cleverly, just update for all of the u's." 그래서 Dijkstra 가 greedy, Bellman-Ford 가 DP 라는 것이 더 분명히 보인다고 했다. 표 하나로 다시 보려면 [[최단경로 알고리즘 비교표]] 를 보라.
+
+== DP 와 greedy, 그리고 분할 정복 ==
+p.29 는 "Dynamic programming" 이 "programming in an action movie" 가 아니라 설계 방식이라고 못 박는다. 교수: "다이나믹 프로그래밍은 다이나믹 방식으로 프로그래밍을 하는 것이 아닙니다."[* 이름의 유래는 Bellman 이 연구비를 주던 국방장관 Wilson 이 "research", 특히 "mathematical" 이라는 말을 싫어해서 연구 내용을 감추려고 고른 이름이라는 일화다. [[dynamic programming]] 문서에 있다.] 두 핵심은 p.30 의 [[optimal substructure]](큰 문제의 최적해가 작은 문제의 최적해로 만들어진다)와 [[overlapping subproblems]](같은 작은 문제가 반복되니 한 번만 풀고 표에 적어 두기, memo-ization)다. 예는 [[longest common subsequence]], [[knapsack problem]] 두 가지, [[트리의 maximal independent set]] 이었다. 교수는 예제를 많이 푼 이유가 "같은 레시피로 DP 를 설계하는 데 익숙해지게" 하려는 것이었다고 했다 → [[DP 레시피 4단계]].
+
+greedy(p.32–33)는 선택을 하나씩 하고 되돌아가지 않는다. 교수: 만들기는 아주 직관적이지만 맞다는 증명이 어려운 부분이다. 증명은 "매 선택이 최적해를 배제하지 않는다(never rule out success)" 를 귀납법으로 보인다 → [[greedy 증명 전략]]. 예는 [[activity selection]], [[job scheduling]], [[Huffman coding]], [[minimum spanning tree]].
+
+p.34–36 의 세 그림은 교수가 "세 가지 설계 방식을 쉽게 기억하는 그림" 이라고 한 것이다.
+[[img:L19-34.png|p.34 — 분할 정복: sub-problem 들이 서로 겹치지 않는 트리|medium]]
+[[img:L19-35.png|p.35 — DP: 같은 sub-sub-problem 을 여러 sub-problem 이 같이 쓴다|medium]]
+[[img:L19-36.png|p.36 — greedy: 매번 sub-problem 하나만 남는 사슬|medium]]
+첫 그림은 트리다. 큰 문제가 겹치지 않는 sub-problem 으로 갈라진다(mergesort). 둘째 그림은 아래층 노드에 선이 여러 개 들어온다. 같은 sub-sub-problem 을 여러 번 쓰니 표에 적어 두는 DP 가 이득이다. 셋째 그림은 가지가 없다. greedy 는 선택 하나로 sub-problem 이 하나만 남는다. 이 비교는 [[sub-problem graph 비교]] 문서에 자세히 있다.
+
+== Prim 과 Kruskal ==
+[[img:L19-37.png|p.37 — 왼쪽 Prim 은 tree 를, 오른쪽 Kruskal 은 forest 를 키운다. 아래 두 줄이 어느 쪽이 나은지|medium]]
+* [[Prim's algorithm]]: tree 하나를 키운다. red-black tree 로 $O(m\log n)$, Fibonacci heap 으로 $O(m + n\log n)$. dense 그래프에 유리하다.
+* [[Kruskal's algorithm]]: forest 를 합쳐 간다. [[union-find]] 로 $O(m\log n)$, 간선 무게를 radixSort 할 수 있으면 사실상 $O(m)$. sparse 그래프에 유리하다.
+p.38 은 공통점을 적는다. 둘 다 MST 를 위한 greedy 이고, optimal substructure 는 cut 이 만드는 부분 그래프, 안전한 선택은 cut 을 건너는 [[light edge]] 다 → [[MST 보조정리]], [[Prim vs Kruskal 비교표]].
+
+교수가 "흥미로운 것" 이라며 하나 더 짚었다. Prim 과 Dijkstra 는 구조가 같다. 갱신 식만 다르고, 그 차이 하나로 하나는 최단경로를, 하나는 minimum spanning tree 를 찾는다. Dijkstra 는 $d[v] = \min(d[v], d[u] + w(u,v))$, Prim 은 $k[v] = \min(k[v], w(u,v))$ 다 → [[Dijkstra vs Prim]].
+
+== cut 과 flow (p.39–43) ==
+p.39 는 두 종류의 cut 을 나란히 둔다. global minimum cut 은 [[Karger's algorithm]] 으로, minimum s-t cut 은 maximum s-t flow 와 같고 [[Ford-Fulkerson]] 으로 찾는다. 슬라이드: "Karger's algorithm is a Monte-Carlo algorithm: it is always fast but might be wrong."
+
+=== Karger 와 반복 ===
+교수: Karger 는 아주 간단한 Monte Carlo 알고리즘이고, 틀릴 수 있다. 실패율을 줄이는 방법은 반복이다. 그리고 Monte Carlo 알고리즘이면 늘 묻는 두 질문이 있다(p.41).
+# 한 번 돌렸을 때 성공 확률 p 는?  Karger 는 $p \ge 1/\binom{n}{2}$.
+# 확률 $1-\delta$ 로 성공하려면 몇 번 돌려야 하나?  $\frac{1}{p}\ln\frac{1}{\delta}$, Karger 는 $\binom{n}{2}\ln\frac{1}{\delta}$ 번.
+[[img:L19-41.png|p.41 — 두 질문과 답. 첫 답의 "at most" 는 "at least" 가 맞다|medium]]
+위 그림의 첫 주황 줄은 "at most $1/\binom{n}{2}$" 라고 적혀 있다. L16 의 Claim 은 성공 확률이 '''적어도''' $1/\binom{n}{2}$ 라는 것이라 "at least" 가 맞다.[* 그래야 둘째 답이 성립한다. 성공 확률이 적어도 p 일 때 T 번 다 실패할 확률은 $(1-p)^T \le e^{-pT}$ 이고, $T = \frac1p \ln\frac1\delta$ 면 이게 δ 이하가 된다. p 가 상한이면 반복 횟수를 보장할 수 없다. 슬라이드의 log 는 자연로그다. [[반복으로 성공 확률 올리기]] 와 [[Karger 성공 확률 증명]] 참고.] p.40 은 δ = 0.01 로 두면 반복까지 포함해 $O(n^4)$ 시간에 확률 0.99 로 global min cut 을 찾는다고 정리한다. p.42: "Whenever we have a Monte-Carlo algorithm with a small success probability, we can boost the success probability by repeating it a bunch and taking the best solution."
+
+Las Vegas 와 Monte Carlo 를 한 번에 비교하면 이렇다.
+{|
+! || Las Vegas || Monte Carlo
+|-
+| 답 || 항상 맞다 || 틀릴 수 있다
+|-
+| 시간 || 운에 따라 다르다(기댓값으로 잰다) || 항상 빠르다(정해진 시간)
+|-
+| 예 || [[randomized quicksort]], [[randomized select]] || [[Karger's algorithm]]
+|-
+| 개선 || 기대 시간을 줄인다 || 반복해서 성공 확률을 올린다
+|}
+
+=== Ford-Fulkerson ===
+p.43: [[max-flow min-cut theorem]] 은 cut 의 cost 를 최소화하는 것과 flow 의 값을 최대화하는 것이 같다고 말한다. Ford-Fulkerson 은 [[augmenting path]] 를 찾아 그 길로 flow 를 늘리고, 더 이상 길이 없을 때까지 반복한다. 교수는 이 알고리즘이 정리를 '''증명하는 과정에서''' 나왔다는 점을 흥미롭다고 했다. [[residual graph]] 개념으로 flow 를 늘릴 길을 찾는 것이 핵심 방식이고, "an important algorithmic primitive" 라서 [[assignment problem]], [[maximum bipartite matching]] 같은 다른 문제에 쓴다.
+
+== NP-completeness (p.44–47) ==
+교수는 "we covered today, so just skip" 하고 넘어갔다. 네 장(문제의 분류 그림, P 와 NP, reduction, NP-complete 정의)은 전부 [[L18 NP-completeness]] 에서 그림과 함께 설명했다.
+
+== 마무리: Computer science is abstraction ==
+p.49 는 배운 것을 네 줄로 묶는다.
+* 설계 방식: divide and conquer, randomized, dynamic programming, greedy.
+* 분석 도구: worst-case analysis, asymptotic analysis, recurrence relations, probability tricks, proofs by induction.
+* 자주 나온 대상: graphs, arrays, trees, hash functions.
+* NP-completeness, 그리고 "A LOT of examples!"
+p.50 은 이걸 도구 상자(toolbox)라고 부른다. 예제를 많이 풀면 어떤 기법이 언제 통할지 감이 생기고, 기술적인 실력(증명, 분석)이 그 감이 맞는지 확인해 준다.
+
+p.51–55 는 첫 수업의 질문으로 돌아간다. 교수: "첫 시간에 컴퓨터 사이언스에서 가장 중요한 단어가 무엇이냐고 물었다. 답은 abstraction 이었다. 그리고 알고리즘은 컴퓨터 프로그램의 abstraction 이다."[* 전사에는 abstraction 이 "압수수색" 으로 세 번 찍혀 있다. 한국어 음성 인식이 영어 단어를 비슷한 소리의 한국어로 바꾼 것이다.] p.53 의 정의는 "Abstraction is to create a new model that allows to ignore irrelevant details" 다. p.55 는 알고리즘을 "well-specified procedure for solving a computational problem" 이라 하고, computational problem 을 입력에서 출력으로 가는 mapping 이라고 한다. 예는 정렬, s 에서 t 까지의 최단경로, 소인수분해다.
+
+[[img:L19-56.png|p.56 — 단원별 강의 수와 CLRS 장. 이 목록이 곧 시험 범위의 교재 지도다|medium]]
+위 목록에서 기말 범위(중간고사 이후)에 해당하는 줄은 Graph Algorithms(CLRS 22, 24), Dynamic Programming(15, 25), Greedy Algorithms(16, 23), Advanced Algorithms(26, Karger), NP-completeness(34)다.[* Tree Algorithms 는 2 lectures 로 적혀 있지만 실제로는 L8 한 덱을 10/1·10/6 두 번에 나눠 했다. 강의 번호는 L1–L17 과 L19 가 배포됐고, NP 를 다룬 L18 덱은 배포되지 않았다.]
+
+교수는 한국어로 학기를 마무리했다. 많이 배웠지만 일일이 다 기억하기는 힘들고, 나중에 대학원을 가든 다른 일을 하든 알고리즘이 필요할 때 "이런 게 있었구나" 하고 떠올릴 수 있으면 좋겠다고 했다. 수업이 조금 더 interactive 했으면 좋았겠다는 말도 덧붙였다. 질문에 대답하고 호응해 주면 이해했는지 판단하기도 쉽고 기억에도 더 잘 남는다는 것이다. 마지막 말은 범위 공지였다. "기말고사 범위는 중간고사 이후부터 할 거고요. 기말고사도 잘 보시고 한 학기 잘 마무리하시길 바랍니다."
+
+{mini}
+# BFS, Dijkstra, Bellman-Ford, Floyd-Warshall 중 음수 간선이 있어도 되는 것을 모두 고르라(Circle all). 그중 모든 쌍 최단경로를 한 번에 구하는 것은?
+# Dijkstra 와 Bellman-Ford 의 공통점 하나, 차이 하나를 교수 표현대로 쓰라.
+# Prim 과 Dijkstra 는 무엇만 다른가? 식으로 쓰라.
+# 한 번 성공 확률이 0.1 인 Monte Carlo 알고리즘을 실패 확률 1% 이하가 되게 하려면 대략 몇 번 돌리나? ($\ln 100 \approx 4.6$)
+# 분할 정복, DP, greedy 의 sub-problem graph 모양을 각각 한 단어로.
+{/mini}
+{answer}
+# Bellman-Ford, Floyd-Warshall. 모든 쌍은 Floyd-Warshall. BFS 는 무가중치 전용, Dijkstra 는 음수 간선이 있으면 틀릴 수 있다.
+# 공통: 같은 update rule $d[v] \leftarrow \min(d[v], d[u]+w(u,v))$. 차이: Dijkstra 는 갱신할 not-sure 정점 하나를 골라(greedy) 그 이웃만, Bellman-Ford 는 고르지 않고 모든 u 를 갱신(DP). 또는 Dijkstra 는 centralized, Bellman-Ford 는 distributed.
+# 갱신 식. Dijkstra $d[v] = \min(d[v], d[u] + w(u,v))$, Prim $k[v] = \min(k[v], w(u,v))$. 하나는 출발점까지의 거리, 하나는 tree 에 붙는 간선 하나의 무게를 잰다.
+# $T = \frac{1}{p}\ln\frac{1}{\delta} = 10 \times 4.6 = 46$ 번. 확인: $0.9^{46} \approx 0.0079 \le 0.01$.
+# 분할 정복: 트리(겹치지 않음). DP: DAG(아래 문제를 여럿이 공유). greedy: 사슬(하나만 남음).
+{/answer}
+
+== 시험 직전 체크 ==
+# 기말 12/8(화) 13:00–14:30, E7 242. 범위는 중간고사 이후(L9–L18). 교수 불참, 조교 감독.
+# 최단경로 표: BFS $O(n+m)$ 무가중치 / Dijkstra $O(n\log n+m)$ 음수 X, greedy, centralized / BF $O(nm)$ 음수 O, DP, distributed / FW $O(n^3)$ 모든 쌍, 음수 O.
+# Dijkstra 와 BF 는 같은 update rule. Dijkstra 는 하나 골라서, BF 는 전부.
+# DP = optimal substructure + overlapping subproblems(memo). greedy = never rule out success 를 귀납법으로.
+# sub-problem graph: D&C 트리, DP DAG, greedy 사슬.
+# Prim(tree, dense) vs Kruskal(forest, sparse, union-find). Prim 과 Dijkstra 는 갱신 식만 다르다.
+# Karger: Monte Carlo, $p \ge 1/\binom{n}{2}$, $\binom{n}{2}\ln(1/\delta)$ 번 반복, 전체 $O(n^4)$. Las Vegas 는 항상 맞고 시간이 운.
+# Ford-Fulkerson: augmenting path 반복, max flow = min s-t cut, matching·assignment 에 쓴다.
+
+== 관련 문서 ==
+* 같은 날 전반부: [[L18 NP-completeness]]
+* 비교 문서: [[최단경로 알고리즘 비교표]] · [[sub-problem graph 비교]] · [[Prim vs Kruskal 비교표]] · [[Dijkstra vs Prim]] · [[Las Vegas와 Monte Carlo]] · [[반복으로 성공 확률 올리기]]
+* 기말 범위 메인 문서: [[L9 Graph Algorithms I]] · [[L10 Graph Algorithms II]] · [[L11 Graph Algorithms III]] · [[L12 Dynamic Programming I]] · [[L13 Dynamic Programming II]] · [[L14 Greedy Algorithms I]] · [[L15 Greedy Algorithms II]] · [[L16 Advanced Algorithms I]] · [[L17 Advanced Algorithms II]]
+* [[시험 정보]] · [[읽는 순서]]

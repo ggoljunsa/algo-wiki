@@ -1,5 +1,5 @@
 key: 읽는 순서
-title: 읽는 순서 — L1 → L14, 이 순서로 읽으면 수업이 이해된다
+title: 읽는 순서 — L1 → L19, 이 순서로 읽으면 수업이 이해된다
 category: 안내
 ---
 강의는 앞 강의의 도구를 다음 강의가 그대로 가져다 쓰는 사슬이다(L1 의 귀납법 → L3 의 recursion invariant → L4 의 select 증명, L3 의 치환법 → L4 의 median of medians, L5 의 bucket sort → L7 의 해시 테이블 …). 그래서 '''강의 순서대로''' 읽는 것이 가장 빠르다. 각 단계는 "먼저 볼 사전 문서 → 메인 문서 → 확인용 시뮬레이터" 순서다.
@@ -68,8 +68,8 @@ L8 은 10/1·10/6 수업에서 삽입까지 진행(삭제 생략), 10/6 녹음 �
 확인: `bst_ops`, `rb_insert_fix`
 이 단계가 끝나면: 규칙 5가지를 영어로 쓰고, "왜 그 규칙이 height $\le 2\log(n+1)$ 을 보장하는가" 를 세 줄 부등식으로 설명할 수 있다.
 
-== 기말고사 범위 (L9–L15) ==
-지금 수업 중인 부분이다. L9–L11 은 그래프, L12–L13 은 dynamic programming, L14–L15 는 greedy 다.
+== 기말고사 범위 (L9–L18) ==
+12/3 에 수업이 끝났다. L9–L11 은 그래프, L12–L13 은 dynamic programming, L14–L15 는 greedy, L16–L17 은 cut 과 flow, L18 은 NP-completeness 다. 마지막 [[L19 Summary]] 는 전체를 한 번에 훑는 지도라, 시험 직전에 먼저 읽고 약한 단계로 돌아오는 순서도 괜찮다.
 
 === 9단계 — L9: 그래프 탐색 ===
 {info}
@@ -148,6 +148,19 @@ p.1–53 은 11/24 녹음 반영, p.54– 는 다음 수업 예정. 수업 끝�
 메인: '''[[L17 Advanced Algorithms II]]''' — s 에서 t 로 최대한 많이 흘리는 양과 s, t 를 가장 싸게 끊는 비용이 같다. residual graph 에 s→t 경로가 남아 있으면 그 길로 더 보내고, 없으면 그 자리가 min cut 이다.
 확인: `ford_fulkerson_trace`, `cut_from_residual`
 이 단계가 끝나면: residual graph 를 그리고 augmenting path 로 flow 를 늘릴 수 있다(backward 간선 포함). 슬라이드 예제의 max flow 11 과 min cut 을 손으로 확인할 수 있다.
+
+=== 18단계 — L18: NP-completeness ===
+{info}
+12/3 녹음 반영. NP 덱은 배포되지 않아 녹음, L19 p.44–47, CLRS 34장으로 썼다. 교수: 모든 환원을 증명할 필요는 없고 "NP-complete 가 무엇인지, 증명하려면 무엇을 해야 하는지" 는 알아야 한다.
+{/info}
+먼저: [[P와 NP]] · [[polynomial reduction]] · [[NP-complete와 NP-hard]]
+메인: '''[[L18 NP-completeness]]''' — NP 는 답을 다항 시간에 확인할 수 있는 문제들이다. NP-complete 임을 보이려면 확인 알고리즘 하나와, 알려진 NP-complete 문제 하나에서 오는 환원 하나가 있으면 된다. 예로 3-CNF 식을 그래프로 바꿔 CLIQUE 가 NP-complete 임을 보인다.
+확인: `clique_reduction` (문서 [[3-CNF-SAT에서 CLIQUE로 환원]])
+이 단계가 끝나면: [[NP-complete 증명 레시피]] 의 두 단계를 방향 틀리지 않고 쓰고, CNF 를 3-CNF 로 바꾸고, 3-clause 식으로 CLIQUE 그래프를 그려 만족 배정과 clique 를 서로 바꿀 수 있다.
+
+=== 마무리 — L19 Summary ===
+메인: '''[[L19 Summary]]''' — 최단경로 넷(BFS, Dijkstra, Bellman-Ford, Floyd-Warshall)의 차이, D&C·DP·greedy 의 sub-problem graph, Prim vs Kruskal, Karger 반복 횟수, Las Vegas vs Monte Carlo.
+이 단계가 끝나면: 기말 범위 전체를 표 몇 장으로 떠올릴 수 있다.
 
 과제 복기: [[HW3 복기]] (L9–L11 도구로 푸는 그래프 코딩 5문제)
 

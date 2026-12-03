@@ -1,0 +1,43 @@
+key: P와 NP
+title: P와 NP — 풀기가 쉬운 문제, 확인하기가 쉬운 문제
+category: 18강 NP-completeness · 총정리, 용어
+---
+{def}
+L19 p.45: "'''P''' = problems that can be solved in polynomial time. '''NP''' = problems for which a solution can be verified in polynomial time."
+P 는 다항 시간에 '''풀리는''' yes/no 문제들, NP 는 답(certificate)을 받으면 다항 시간에 '''확인되는''' yes/no 문제들이다.
+{/def}
+12/3 수업 첫 6분의 복습([[L18 NP-completeness]])에서 나왔다.
+
+== 이름 ==
+NP 는 '''Non-deterministic Polynomial''' 이다. 교수가 따로 짚었다. "Not non-polynomial." "다항 시간이 아닌" 이라는 뜻이 아니다. P 에 있는 문제도 전부 NP 에 들어간다. 답을 받을 필요도 없이 직접 풀어서 비교하면 확인이 되기 때문이다.[* 비결정적 기계가 "맞는 갈래를 알아서 고르며" 다항 시간에 풀 수 있는 문제라는 원래 정의에서 왔다. 맞는 갈래를 귀띔받는 것과 certificate 를 받는 것이 같은 일이라 두 정의는 같다.]
+
+{analogy}
+🎭 스도쿠. 빈칸이 많은 큰 스도쿠를 처음부터 푸는 것은 오래 걸린다. 그런데 친구가 다 채운 판을 주면, 가로줄·세로줄·칸마다 1–9 가 한 번씩 있는지 훑어보기만 하면 된다. "확인은 빠르다" 가 NP 이고, "푸는 것도 빠르다" 가 P 다. 큰 스도쿠의 일반화는 실제로 NP-complete 다.
+{/analogy}
+
+== decision problem 만 ==
+P 와 NP 는 답이 yes/no 인 '''decision problem''' 의 묶음이다. p.45 의 질문 "Is sorting in NP?" 의 답이 "Not a decision problem" 인 이유다. "정렬된 배열은 무엇인가" 는 yes/no 가 아니다. "이 배열은 정렬돼 있나(sortedness)?" 는 yes/no 이고 한 번 훑으면 되니 NP 다(P 이기도 하다). 최적화 문제는 "크기 k 이상인 해가 있나?" 처럼 바꿔서 다룬다([[clique]] 의 예).
+
+== 이 과목에서 본 예 ==
+{|
+! 문제 || 분류 || 근거
+|-
+| 최단경로, MST, max flow, 정렬 여부 || P (그래서 NP) || [[Dijkstra]], [[Prim's algorithm]], [[Ford-Fulkerson]]
+|-
+| [[longest simple path]], Hamiltonian cycle, [[clique]], 3-CNF-SAT || NP-complete || 확인은 다항, 풀이는 다항 알고리즘 모름
+|-
+| TSP 최적화 버전 || NP-hard || 답이 최적인지 확인을 다항 시간에 못 함
+|}
+P = NP 인지는 아무도 모른다. [[NP-complete와 NP-hard]] 문서의 그림과 [[L18 NP-completeness]] 의 "P = NP 인가" 절을 보라.
+
+{mini}
+# "NP 문제는 다항 시간에 풀 수 없다" 는 옳은가?
+# 그래프와 정점 순서 하나가 주어질 때 "이 순서가 Hamiltonian cycle 인가" 를 확인하는 데 무엇을 검사하면 되나?
+{/mini}
+{answer}
+# 틀렸다. NP 는 확인이 다항 시간이라는 뜻이고, P 의 문제도 전부 NP 에 있다. NP-complete 문제가 다항 시간에 안 풀린다는 것도 증명된 적이 없다.
+# 모든 정점이 정확히 한 번씩 나오는지, 이웃한 두 정점(마지막과 첫 정점 포함) 사이에 간선이 있는지. $O(n+m)$ 이면 된다.
+{/answer}
+
+== 관련 문서 ==
+* [[NP-complete와 NP-hard]] · [[polynomial reduction]] · [[NP-complete 증명 레시피]] · [[L18 NP-completeness]]

@@ -619,3 +619,22 @@ AnimEngine 에 운체위키의 「⛶ 크게」(`toggleBig`, 전체 화면 + 세
 
 ### 12.7 본보기
 파일럿 `F0_L14 Greedy Algorithms I.wiki`(2026-11-12)가 §12 의 기준이다. 절 제목·각주·새끼문제·그림 쓰는 법을 이 문서에서 보고 따른다. 각주 안에서 `$A[i]$` 같은 대괄호 한 겹은 써도 된다.
+
+## 14. L18 NP-completeness · L19 Summary (2026-12-03, 마지막 수업)
+
+### 14.1 자료
+| 덱 | 자료 | PNG | p.N |
+|---|---|---|---|
+| L18 | **슬라이드 덱 없음**(배포 안 됨). 12/3 녹음 `1203_29_컴알_1부.txt`(영어 51분, NP) + L19 p.44–47 + CLRS 34장 | 없음 — NP 그림은 L19 것만 쓴다 | 문서의 p.N 은 L19 PDF 쪽 |
+| L19 | `L19 _ Summary.pdf` 57쪽, `_text/L19.txt`(### p.N 구분, `study/2학기/_tools/duo_scratch/algo19.txt` 복사) | PyMuPDF `Matrix(1.25,1.25)` → `_slides/L19-01.png` … `L19-57.png` | **p.N = PDF 쪽 = PNG 번호**. 인쇄 번호는 원래 덱 번호라 들쭉날쭉(p.12 = 인쇄 14, p.44 = 53, p.56 = 65, p.57 = 130) |
+녹음 `1203_29_컴알_2부.txt`(한국어 판별 24분): 시험 불참 공지(출장, TA 감독) → L19 전체(NP 부분은 skip) → "기말고사 범위는 중간고사 이후". 1부 전사 오류: MP = NP, Q-click/click queue/QlikView = clique, cloth/close = clause, liters = literals, anti-complete = NP-complete, Oiler's/Euler's torus = Euler tour. 1부 28:07–32:12 전사 누락(CNF 자르기 칠판 설명).
+
+### 14.2 문서 키 — 18강 `18강 NP-completeness · 총정리` [J0_–J9_]
+메인 `L18 NP-completeness`(J0) · `L19 Summary`(J9, 같은 그룹) / 사전 `P와 NP` · `polynomial reduction` · `NP-complete와 NP-hard` · `NP-complete 증명 레시피` · `SAT와 3-CNF-SAT` · `clique` · `3-CNF-SAT에서 CLIQUE로 환원` · `Euler tour와 Hamiltonian cycle`.
+* 환원 예제는 CLRS 그림 34.14 의 φ = (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3)(수업 그림의 라벨은 전사로 복원 불가). 간선 C1–C2 6 · C1–C3 7 · C2–C3 8 = 21, 3-clique 12 개, 만족 배정 (x1x2x3) 001·010·101·110·111.
+* CNF 자르기 예: (x1∨…∨x6) → (x1∨x2∨y1)∧(¬y1∨x3∨y2)∧(¬y2∨x4∨y3)∧(¬y3∨x5∨x6), 64 배정 전수 검산.
+* 슬라이드 오류: L19 p.41 "at most 1/C(n,2)" 는 at least 가 맞다(J9 각주).
+
+### 14.3 sim · anim
+sim `clique_reduction`(옵션 mode = sat001 / sat111 / unsat100 / contra / back; 기대값은 파일 머리 주석) · anim `cnf_clique_build`(15초, 같은 배치·수치).
+`시뮬레이터·그림 색인` 은 이제 `node src/gen_sim_index.js` 로 다시 만든다(문서의 `[[sim:]]`·`[[anim:]]` 을 훑어 처음 쓰는 강의 순; 메인 문서 링크 먼저, 5 개 넘으면 "외 N").

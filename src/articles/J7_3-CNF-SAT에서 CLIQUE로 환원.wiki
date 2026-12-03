@@ -1,0 +1,56 @@
+key: 3-CNF-SAT에서 CLIQUE로 환원
+title: 3-CNF-SAT ≤p CLIQUE — 논리식을 그래프로 바꿔서 CLIQUE 가 NP-complete 임을 보이기
+category: 18강 NP-completeness · 총정리, 용어
+---
+{def}
+3-CNF 식 φ(clause m 개)를 그래프 G 와 정수 k 로 바꾼다.
+# clause $C_r$ 마다 정점 3 개짜리 cluster 를 만들고, 정점에 $C_r$ 의 literal 을 라벨로 붙인다.
+# 다른 cluster 의 두 정점은, 라벨이 서로 모순(x 와 ¬x)이 아니면 간선으로 잇는다. 같은 cluster 안은 잇지 않는다.
+# k = m.
+그러면 '''φ 가 satisfiable ⇔ G 에 크기 k 인 clique 가 있다'''.
+{/def}
+{exam}
+교수(12/3)가 "this is the main part" 라고 한 환원이다. 시험에서 묻는다면 [[NP-complete 증명 레시피]] 의 두 단계(CLIQUE ∈ NP, 3-CNF-SAT ≤p CLIQUE)를 이 문제로 채우는 꼴이 될 것이다.
+{/exam}
+
+== 예제 (CLRS 그림 34.14) ==
+$$\phi = (x_1 \lor \neg x_2 \lor \neg x_3) \land (\neg x_1 \lor x_2 \lor x_3) \land (x_1 \lor x_2 \lor x_3), \quad k = 3$$
+[[anim:cnf_clique_build|cluster 쌍마다 간선이 생기고, 모순 쌍(빨간 ✗)만 빠진다. 마지막에 만족 배정 하나가 초록 삼각형이 된다]]
+{|
+! cluster 쌍 || 빠지는 쌍 || 간선
+|-
+| C1–C2 || $x_1$–$\neg x_1$, $\neg x_2$–$x_2$, $\neg x_3$–$x_3$ || 6
+|-
+| C1–C3 || $\neg x_2$–$x_2$, $\neg x_3$–$x_3$ || 7
+|-
+| C2–C3 || $\neg x_1$–$x_1$ || 8
+|}
+모두 21 개. 만족 배정 (F, F, T) 는 {¬x2(C1), ¬x1(C2), x3(C3)} 를, (T, T, T) 는 {x1(C1), x2(C2), x1(C3)} 를 준다. G 의 3-clique 는 모두 12 개다(Python 전수 확인). 어느 것을 골라도 그 literal 들을 참으로 두면 만족 배정이 나온다.
+[[sim:clique_reduction]]
+
+== 증명 ==
+'''CLIQUE ∈ NP.''' 정점 k 개를 받아 $\binom{k}{2}$ 쌍에 간선이 있는지 본다. $O(k^2)$.
+
+'''f 는 다항 시간.''' 정점 3m 개, 정점 쌍 $O(m^2)$ 개를 한 번씩 본다.
+
+'''(⇒)''' φ 를 참으로 만드는 배정이 있으면 clause 마다 참인 literal 이 있다. cluster 마다 그 정점을 하나씩, m 개 고른다. 두 정점은 cluster 가 다르고, 둘 다 참이니 x 와 ¬x 일 수 없다. 그래서 간선이 있다. 모든 쌍이 이어졌으니 크기 m 인 clique 다.
+
+'''(⇐)''' 크기 m 인 clique 가 있으면, 같은 cluster 안에 간선이 없으니 정점이 cluster 마다 하나씩이다. 그 literal 들을 전부 참으로 둔다. clique 안에는 모순 쌍이 없으니(모순 쌍엔 간선이 없다) 요구가 부딪히지 않는다. 나머지 변수는 아무 값이나. 그러면 clause 마다 참인 literal 이 있어 φ 가 참이다.
+
+∴ 3-CNF-SAT ≤p CLIQUE 이고, 3-CNF-SAT 가 NP-complete 이니 CLIQUE 는 NP-hard, NP 에 있으니 '''NP-complete'''.
+
+{analogy}
+🎭 clause 마다 "후보 3 명" 이 앉은 테이블이 있고, 테이블마다 대표 한 명씩 뽑아 한 팀을 만든다. 서로 "x 는 참" 과 "x 는 거짓" 을 주장하는 사람끼리는 같은 팀이 될 수 없다(간선이 없다). 테이블 m 개에서 서로 다투지 않는 대표 m 명을 뽑을 수 있으면, 그 사람들의 주장을 다 들어주는 배정이 φ 를 참으로 만든다.
+{/analogy}
+
+{mini}
+# clause 가 4 개인 3-CNF 식에서 만든 G 의 정점 수와 k 는?
+# 3-CNF 식 $(x_1 \lor x_1 \lor x_1) \land (\neg x_1 \lor \neg x_1 \lor \neg x_1)$ 로 G 를 만들면 간선은 몇 개인가? 크기 2 인 clique 가 있나? φ 는 satisfiable 한가?
+{/mini}
+{answer}
+# 정점 12 개, k = 4. 교수도 "4 clusters, the same" 이라고 했다.
+# cluster 1 의 $x_1$ 3 개와 cluster 2 의 $\neg x_1$ 3 개는 모두 모순이라 간선 0 개. 같은 cluster 안은 원래 안 잇는다. 크기 2 clique 가 없고, φ 도 $x_1$ 이 참이면서 거짓이어야 해서 unsatisfiable. ⇔ 가 맞아떨어진다.
+{/answer}
+
+== 관련 문서 ==
+* [[clique]] · [[SAT와 3-CNF-SAT]] · [[NP-complete 증명 레시피]] · [[polynomial reduction]] · [[L18 NP-completeness]]

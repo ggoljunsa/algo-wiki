@@ -4,22 +4,24 @@ category: 안내
 ---
 위키 전체의 스텝 시뮬레이터와 움직이는 그림을 강의 순서대로 모은 목록이다. 시뮬레이터는 ◀ ▶ 버튼(또는 키보드 ← →)으로 한 단계씩 넘기면서 값이 바뀌는 것을 보는 도구다. 움직이는 그림은 자동으로 재생되고, 슬라이더로 멈춰 놓고 자막을 읽을 수 있다. 이름을 눌러 바로 열 수는 없으니, 오른쪽 "들어 있는 문서" 링크로 들어가면 된다.
 
-이 목록은 문서에 실제로 들어 있는 `[[sim:]]`·`[[anim:]]` 을 훑어서 만든다. 그래서 "강" 칸은 그 도구를 처음 쓰는 강의 번호다.
+이 목록은 문서에 실제로 들어 있는 `[[sim:]]`·`[[anim:]]` 을 훑어서 만든다(`node src/gen_sim_index.js`). 그래서 "강" 칸은 그 도구를 처음 쓰는 강의 번호이고, HW 는 과제 복기 문서에만 있는 것이다.
 
-== 기말고사 범위 (L9–L17) ==
-=== 시뮬레이터 (17종) ===
+== 기말고사 범위 (L9–L18) ==
+=== 시뮬레이터 (19종) ===
 {|
 ! 강 || 이름 || 무엇을 보여 주나 || 들어 있는 문서
 |-
-| L9 || `bfs_layers` || BFS — layer L₀, L₁, L₂, … 와 bipartite 판별 (L9 p.86, p.100) || [[L9 Graph Algorithms I]] · [[BFS]] · [[bipartite graph]]
+| L9 || `bfs_layers` || BFS — layer L₀, L₁, L₂, … 와 bipartite 판별 (L9 p.86, p.100) || [[L9 Graph Algorithms I]] · [[BFS]] · [[bipartite graph]] · [[HW3 복기]]
 |-
 | L9 || `dfs_trace` || DFS — start/finish 시각과 세 가지 색 (L9 p.67 코드) || [[L9 Graph Algorithms I]] · [[DFS]] · [[topological sort]]
 |-
-| L10 || `scc_two_pass` || SCC 알고리즘 — DFS 두 번 (L10 p.12, 예제 p.13–47) || [[L10 Graph Algorithms II]] · [[SCC 알고리즘]]
+| L10 || `kosaraju_stack` || Kosaraju 디버거 — finish 스택 쌓기 → 뒤집기 → 위에서부터 꺼내기 || [[Kosaraju 알고리즘]]
+|-
+| L10 || `scc_two_pass` || SCC 알고리즘 — DFS 두 번 (L10 p.12, 예제 p.13–47) || [[L10 Graph Algorithms II]] · [[SCC 알고리즘]] · [[HW3 복기]]
 |-
 | L11 || `bellman_ford_table` || Bellman-Ford — d⁽⁰⁾ … d⁽ⁿ⁾ 표를 한 칸씩 (L11 p.70–84, L12 p.8–18) || [[L11 Graph Algorithms III]] · [[L12 Dynamic Programming I]] · [[Bellman-Ford]] · [[Bellman-Ford는 DP]]
 |-
-| L11 || `dijkstra_trace` || Dijkstra — d[v] 표와 sure / not-sure (L11 p.24–38) || [[L11 Graph Algorithms III]] · [[Dijkstra]]
+| L11 || `dijkstra_trace` || Dijkstra — d[v] 표와 sure / not-sure (L11 p.24–38) || [[L11 Graph Algorithms III]] · [[Dijkstra]] · [[HW3 복기]]
 |-
 | L12 || `fib_memo` || Fibonacci(8) — 순수 재귀 vs memoization vs bottom-up (L12 p.22–37) || [[L12 Dynamic Programming I]] · [[Fibonacci 수 계산]] · [[top-down과 memoization]]
 |-
@@ -41,12 +43,14 @@ category: 안내
 |-
 | L16 || `karger_contract` || Karger — 간선을 골라 super node 로 합치기 (L16 p.20–43) || [[L16 Advanced Algorithms I]] · [[Karger's algorithm]]
 |-
-| L17 || `ford_fulkerson_trace` || Ford-Fulkerson — augmenting path 와 residual graph (L17 p.43–53) || [[L17 Advanced Algorithms II]] · [[residual graph]] · [[Ford-Fulkerson]]
+| L17 || `cut_from_residual` || max-flow min-cut 증명 — residual graph 에서 cut 선 긋기 (L17 p.38–40) || [[L17 Advanced Algorithms II]] · [[max-flow min-cut 증명 (cut 선 긋기)]]
 |-
-| L17 || `cut_from_residual` || max-flow min-cut 증명 — Gf 에서 S 칠하기와 cut 선 긋기 (L17 p.38–40) || [[max-flow min-cut 증명 (cut 선 긋기)]] · [[L17 Advanced Algorithms II]]
+| L17 || `ford_fulkerson_trace` || Ford-Fulkerson — augmenting path 로 flow 늘리기 (L17 p.43–53) || [[L17 Advanced Algorithms II]] · [[residual graph]] · [[Ford-Fulkerson]]
+|-
+| L18 || `clique_reduction` || 3-CNF-SAT ≤p CLIQUE — 식에서 그래프 만들기 || [[L18 NP-completeness]] · [[3-CNF-SAT에서 CLIQUE로 환원]]
 |}
 
-=== 움직이는 그림 (14종) ===
+=== 움직이는 그림 (28종) ===
 {|
 ! 강 || 이름 || 무엇을 보여 주나 || 들어 있는 문서
 |-
@@ -54,7 +58,11 @@ category: 안내
 |-
 | L9 || `dfs_parenthesis` || DFS 의 start/finish — 괄호처럼 열리고 닫힌다 (14초) || [[L9 Graph Algorithms I]] · [[L10 Graph Algorithms II]] · [[DFS]] · [[parenthesis theorem]] · [[SCC finish time 보조정리]]
 |-
-| L9 || `topo_finish_order` || topological sort — 끝난 정점을 리스트 맨 앞에 (13초) || [[L9 Graph Algorithms I]] · [[DAG]] · [[topological sort]]
+| L9 || `dfs_three_colors` || DFS 세 가지 색 — 미로 예제 그대로 (L9 p.24–38, 19초) || [[DFS 세 가지 색]]
+|-
+| L9 || `topo_finish_order` || topological sort — 끝난 정점을 리스트 맨 앞에 (13초) || [[L9 Graph Algorithms I]] · [[DAG]] · [[topological sort]] · [[HW3 복기]]
+|-
+| L10 || `kosaraju_stack_pop` || Kosaraju — finish 스택 쌓기 → 뒤집기 → 위에서부터 꺼내기 (20초) || [[Kosaraju 알고리즘]]
 |-
 | L10 || `scc_reverse_edges` || SCC 알고리즘 — 간선을 뒤집고 finish 큰 쪽부터 DFS (14초) || [[L10 Graph Algorithms II]] · [[G^T]] · [[SCC 알고리즘]]
 |-
@@ -77,6 +85,30 @@ category: 안내
 | L15 || `mst_cut_swap` || MST 보조정리 — light edge 로 바꿔 끼우기 (16초) || [[L15 Greedy Algorithms II]] · [[MST 보조정리]]
 |-
 | L15 || `prim_vs_kruskal_grow` || Prim 은 tree 하나, Kruskal 은 forest — 같은 MST 가 자라는 두 방식 (17초) || [[L15 Greedy Algorithms II]] · [[Prim vs Kruskal 비교표]]
+|-
+| L17 || `augment_backward` || augmenting path 에 연두(backward) 간선이 끼면 — 더하고, 뺀다 (16초) || [[L17 Advanced Algorithms II]] · [[augmenting path]]
+|-
+| L17 || `bad_path_zigzag` || 경로를 아무렇게나 고르면 — 가운데 간선을 2C 번 왔다 갔다 (16초) || [[L17 Advanced Algorithms II]] · [[Edmonds-Karp]]
+|-
+| L17 || `cut_proof_reachable` || 증명의 cut 선 긋기 — Gf 에서 s 가 닿는 곳을 연두로 칠한다 (20초) || [[L17 Advanced Algorithms II]] · [[max-flow min-cut 증명 (cut 선 긋기)]]
+|-
+| L17 || `cut_proof_two_facts` || 선을 넘는 간선의 두 사실 — S→T 는 꽉, T→S 는 0 (20초) || [[max-flow min-cut 증명 (cut 선 긋기)]]
+|-
+| L17 || `ff_full_run` || Ford-Fulkerson 한 바퀴씩 — 경로 4 번, 그리고 min cut (24초) || [[L17 Advanced Algorithms II]] · [[Ford-Fulkerson]]
+|-
+| L17 || `flow_across_any_cut` || Lemma 1 — 어떤 cut 에서 재도 flow 값은 같고, cut 의 cost 를 못 넘는다 (18초) || [[L17 Advanced Algorithms II]] · [[max-flow min-cut 증명 (cut 선 긋기)]]
+|-
+| L17 || `flow_fill_conservation` || flow — 파이프에 물을 흘리고, 정점마다 들어온 만큼 나간다 (17초) || [[L17 Advanced Algorithms II]] · [[flow]]
+|-
+| L17 || `inequality_squeeze` || 부등식 사슬이 접힌다 — 5 = cost ≥ min cut ≥ max flow ≥ 5 (14초) || [[max-flow min-cut theorem]] · [[max-flow min-cut 증명 (cut 선 긋기)]]
+|-
+| L17 || `matching_as_flow` || bipartite matching = capacity 1 짜리 max flow (18초) || [[L17 Advanced Algorithms II]] · [[maximum bipartite matching]]
+|-
+| L17 || `residual_build` || residual graph Gf 만들기 — 간선마다 파랑 c−f, 연두 f (15초) || [[L17 Advanced Algorithms II]] · [[residual graph]]
+|-
+| L17 || `st_cut_sweep` || s-t cut — 연두색으로 S 를 칠하고, S→T 간선만 더한다 (20초) || [[L17 Advanced Algorithms II]] · [[s-t cut]]
+|-
+| L18 || `cnf_clique_build` || 3-CNF 식을 그래프로 — clause 는 cluster, 모순만 빼고 잇기 (15초) || [[L18 NP-completeness]] · [[3-CNF-SAT에서 CLIQUE로 환원]]
 |}
 
 == 중간고사 범위 (L1–L8, HW) ==
@@ -124,13 +156,13 @@ category: 안내
 |-
 | L8 || `rb_insert_fix` || rb_insert + recolor — 빨강으로 넣고 고친다 || [[L8 Tree Algorithms]] · [[red-black tree]] · [[rb_insert]] · [[recolor]] · [[RB 삽입 세 경우]]
 |-
-| L99 || `close_pair_bucket` || 거리 T 이내 쌍 찾기 — 폭 T 버킷으로 O(n) (HW2 2번) || [[HW2 복기]]
+| HW || `close_pair_bucket` || 거리 T 이내 쌍 찾기 — 폭 T 버킷으로 O(n) (HW2 2번) || [[HW2 복기]]
 |-
-| L99 || `collinear_points` || (a) 한 점 고정 + 기울기 정렬 — O(n² log n) || [[HW2 복기]]
+| HW || `collinear_points` || 최대 collinear 집합 — 기울기 정렬 vs 랜덤 두 점 (HW2 4번) || [[HW2 복기]]
 |-
-| L99 || `hb_mod13_check` || HW2 5번 — h_b(x) = (85x + b) mod 13 은 universal 인가? || [[HW2 복기]]
+| HW || `hb_mod13_check` || HW2 5번 — h_b(x) = (85x + b) mod 13 은 universal 인가? || [[HW2 복기]]
 |-
-| L99 || `toad_algorithms` || Algorithm 1: FindTrustworthyToad1 (HW2 3번) || [[HW2 복기]]
+| HW || `toad_algorithms` || toad 세 알고리즘 — Las Vegas 인가 Monte Carlo 인가 (HW2 3번) || [[HW2 복기]]
 |}
 
 === 움직이는 그림 (28종) ===
@@ -185,13 +217,13 @@ category: 안내
 |-
 | L8 || `rotation_yoink` || rotation — YOINK! Y 를 들어 올리면 B 가 떨어진다 (13초) || [[L8 Tree Algorithms]] · [[self-balancing BST]] · [[rotation]]
 |-
-| L99 || `close_pair_buckets` || 거리 T 이내 쌍 — 폭 T 버킷에 넣고 이웃 칸만 본다 (12초) || [[HW2 복기]]
+| HW || `close_pair_buckets` || 거리 T 이내 쌍 — 폭 T 버킷에 넣고 이웃 칸만 본다 (12초) || [[HW2 복기]]
 |-
-| L99 || `collinear_random_pair` || 최대 collinear 집합 — 랜덤 두 점 다트 (13초) || [[HW2 복기]]
+| HW || `collinear_random_pair` || 최대 collinear 집합 — 랜덤 두 점 다트 (13초) || [[HW2 복기]]
 |-
-| L99 || `hb_shift_only` || h_b(x) = (85x + b) mod 13 — b 는 평행이동만 한다 (12초) || [[HW2 복기]]
+| HW || `hb_shift_only` || h_b(x) = (85x + b) mod 13 — b 는 평행이동만 한다 (12초) || [[HW2 복기]]
 |-
-| L99 || `toad_three_algorithms` || toad 세 알고리즘 — 틀릴 수 있으면 Monte Carlo, 아니면 Las Vegas (14초) || [[HW2 복기]]
+| HW || `toad_three_algorithms` || toad 세 알고리즘 — 틀릴 수 있으면 Monte Carlo, 아니면 Las Vegas (14초) || [[HW2 복기]]
 |}
 
 == 관련 문서 ==
