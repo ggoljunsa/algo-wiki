@@ -3693,8 +3693,8 @@
       {
        "id": "u11c-04",
        "type": "mc",
-       "q": "Claim 2 증명에서 non-negative weight 가정이 쓰이는 부등식은?",
-       "explain": "z 는 s→u shortest path 위에 있으니 path 를 더 가면 cost 가 줄지 않아야 한다. 음수 간선이 z 뒤에 있으면 이게 깨진다.",
+       "q": "Dijkstra 정확성의 Claim 2 는 'u 를 sure 로 표시하는 순간 $d[u] = d(s,u)$' 이다. 귀류로 u 가 틀렸다고 하고, s→u 진짜 최단경로 위에서 u 이전의 마지막으로 맞은(good) 정점을 z, 그 바로 다음 정점을 z' 이라 하면 사슬 (1) $d[z] = d(s,z) \\le d(s,u) \\le d[u]$ 가 나오고, 뒤이어 z 가 relax 한 z' 에 대해 $d[z'] \\le d[z] + w(z,z')$ 를 쓴다. 이 중 '간선 weight 가 음수가 아니다' 라는 가정이 있어야 성립하는 부등식은?",
+       "explain": "z 는 s→u 최단경로의 앞부분이라, z 에서 u 까지 경로를 더 가도 cost 가 줄지 않아야 $d(s,z) \\le d(s,u)$ 다. z 와 u 사이에 음수 간선이 있으면 더 갔는데 cost 가 줄어 이 부등식이 깨진다. $d[z] = d(s,z)$ 는 z 가 good 이라서, $d(s,u) \\le d[u]$ 는 Claim 1 (d 는 항상 진짜 거리 이상), $d[z'] \\le d[z] + w(z,z')$ 는 relax 의 정의라서 weight 부호와 상관없다.",
        "src": "11강 p.47",
        "wiki": "Dijkstra 정확성 증명",
        "tags": [
