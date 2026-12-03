@@ -3,7 +3,7 @@
   "id": "algo",
   "title": "컴퓨터알고리즘 기말",
   "subtitle": "CSE301 · Prof. Hoon Sung Chwa",
-  "exam": "기말 범위 9강~17강 · 형식(중간 기준): Circle all 객관식 · 빈칸 의사코드 · 그림 판정 · 증명 4칸 · 손으로 돌리기",
+  "exam": "기말 범위 9강~18강(중간고사 이후, 12/8 13:00 E7 242) · 형식(중간 기준): Circle all 객관식 · 빈칸 의사코드 · 그림 판정 · 증명 4칸 · 손으로 돌리기",
   "wiki": "../index.html"
  },
  "units": [
@@ -12737,6 +12737,1009 @@
        "img": "duo/img/algo17-cut-sum.png",
        "imgAlt": "cut cost 2 + 3 = 5 = flow 값",
        "src": "17강 p.39–40, 53"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u18",
+   "title": "18강 NP-completeness · 총정리",
+   "desc": "P·NP·reduction · NP-complete 증명 레시피 · 3-CNF → Clique · 기말 총정리 비교 (12/3 수업)",
+   "lessons": [
+    {
+     "id": "u18a",
+     "title": "P · NP · reduction",
+     "items": [
+      {
+       "id": "u18a-01",
+       "type": "mc",
+       "q": "class NP 의 N 은 무엇의 약자인가?",
+       "explain": "NP = Non-deterministic Polynomial. 수업에서 'Not non-polynomial' 이라고 두 번 짚었다. '다항 시간이 아니다' 라는 뜻이 아니다. P 도 NP 에 들어간다.",
+       "src": "18강 (12/3 수업) 1:44",
+       "prof": true,
+       "tags": [
+        "NP",
+        "trap"
+       ],
+       "choices": [
+        "Non-polynomial",
+        "Non-deterministic",
+        "Not-proven",
+        "Network"
+       ],
+       "answer": 1,
+       "wiki": "P와 NP",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-02",
+       "type": "mc",
+       "q": "class NP 의 정의로 옳은 것은?",
+       "explain": "P = solve in polynomial time, NP = verify in polynomial time. 'Once you get a solution, at least we can verify whether it is correct or not in polynomial time.'",
+       "src": "19강 p.45",
+       "tags": [
+        "NP"
+       ],
+       "choices": [
+        "다항 시간에 풀 수 있는 문제",
+        "답(solution)이 주어지면 그 답이 맞는지 다항 시간에 검증(verify)할 수 있는 문제",
+        "다항 시간 알고리즘이 없다고 증명된 문제",
+        "지수 시간이 반드시 필요한 문제"
+       ],
+       "answer": 1,
+       "wiki": "P와 NP",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-03",
+       "type": "tf",
+       "q": "P 에 속하는 문제는 모두 NP 에도 속한다.",
+       "explain": "다항 시간에 직접 풀 수 있으면, 받은 답을 검증할 때도 그냥 다시 풀어서 비교하면 된다. 그래서 P ⊆ NP. 그림에서 P 는 NP 안쪽 원이다.",
+       "src": "19강 p.47",
+       "tags": [
+        "NP"
+       ],
+       "answer": true,
+       "wiki": "P와 NP",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-04",
+       "type": "mc",
+       "q": "sorting 과 sortedness(배열이 정렬돼 있는가) 중 NP 에 속한다고 말할 수 있는 것은?",
+       "explain": "P·NP 는 yes/no 로 답하는 decision problem 의 class 다. 'Is sorting in NP? Not a decision problem. Is sortedness in NP? Yes. Easy to verify.'",
+       "src": "19강 p.45",
+       "diff": 2,
+       "tags": [
+        "NP",
+        "decision"
+       ],
+       "choices": [
+        "sorting 만",
+        "sortedness 만 — sorting 은 decision problem 이 아니다",
+        "둘 다",
+        "둘 다 아니다"
+       ],
+       "answer": 1,
+       "wiki": "P와 NP",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-05",
+       "type": "cloze",
+       "q": "A ≤p B 는 'A 를 B 의 알고리즘으로 풀 수 있다' 는 뜻이고, A 의 입력을 B 의 입력으로 바꾸는 함수 f 를 ___ 시간에 만들 수 있어야 한다. 이때 A 는 B 보다 ___ 문제다.",
+       "explain": "polynomial reduction. f(x) 에 B 를 돌린 yes/no 가 그대로 A 의 yes/no 가 되도록(yes→yes, no→no) 바꾼다. ≤ 기호 방향 그대로 A 가 '더 쉬운(같거나 쉬운)' 쪽이다.",
+       "src": "19강 p.46",
+       "tags": [
+        "reduction"
+       ],
+       "answer": [
+        "polynomial",
+        "쉬운"
+       ],
+       "bank": [
+        "polynomial",
+        "쉬운",
+        "exponential",
+        "어려운",
+        "linear"
+       ],
+       "wiki": "polynomial reduction",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-06",
+       "type": "mc",
+       "q": "A ≤p B 이고 B ∈ P 이다. 무엇을 결론 낼 수 있나?",
+       "explain": "A 의 입력을 다항 시간에 B 입력으로 바꾸고, B 를 다항 시간에 풀면 된다. 다항 + 다항 = 다항. 수업: 'A is easier than B, and B is in class P, that means A also in class P.'",
+       "src": "18강 (12/3 수업) 6:40",
+       "tags": [
+        "reduction"
+       ],
+       "choices": [
+        "A ∈ P",
+        "A 는 NP-complete",
+        "B 는 NP-hard",
+        "아무것도 결론 낼 수 없다"
+       ],
+       "answer": 0,
+       "wiki": "polynomial reduction",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-07",
+       "type": "mc",
+       "q": "A ≤p B 이고 A ∉ P 이다. 무엇을 결론 낼 수 있나?",
+       "explain": "대우다. B 가 P 에 있었다면 앞 문항 논리로 A 도 P 에 있어야 한다. 그러니 B ∉ P. 'Then definitely problem B should not be in class P.'",
+       "src": "18강 (12/3 수업) 7:12",
+       "tags": [
+        "reduction"
+       ],
+       "choices": [
+        "B ∈ P",
+        "B ∉ P",
+        "A ∈ NP",
+        "아무것도 결론 낼 수 없다"
+       ],
+       "answer": 1,
+       "wiki": "polynomial reduction",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-08",
+       "type": "tf",
+       "q": "A ≤p B 이고 A ∈ P 이면 B ∈ P 이다.",
+       "explain": "방향이 반대다. 쉬운 쪽(A)이 쉽다는 사실은 어려운 쪽(B)에 대해 아무것도 말해 주지 않는다. 결론이 나오는 건 'B 가 쉽다 → A 도 쉽다' 와 'A 가 어렵다 → B 도 어렵다' 두 방향뿐.",
+       "src": "18강 (12/3 수업) 6:40–7:30",
+       "tags": [
+        "reduction",
+        "trap"
+       ],
+       "answer": false,
+       "wiki": "polynomial reduction",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-09",
+       "type": "mc",
+       "q": "새 문제 A 가 P 에 속함을 보이는 방법으로, A 전용 알고리즘을 새로 만드는 것 말고 수업에서 소개한 방법은?",
+       "explain": "'Choose one well-known problem B that has a polynomial time algorithm, … transform problem A into B, then we can prove that problem A is in class P.' A 를 NP-complete 로 보내면 아무 결론도 안 나온다.",
+       "src": "18강 (12/3 수업) 8:01",
+       "tags": [
+        "reduction"
+       ],
+       "choices": [
+        "A 를 NP-complete 문제로 reduce 한다",
+        "다항 시간 알고리즘이 알려진 문제 B 를 골라 A ≤p B 를 보인다",
+        "B ≤p A 를 보인다",
+        "A 의 verifier 를 만든다"
+       ],
+       "answer": 1,
+       "wiki": "polynomial reduction",
+       "introCard": 0
+      },
+      {
+       "id": "u18a-10",
+       "type": "sa",
+       "q": "이 수업이 다룬 문제 분류(class) 네 가지 중, P 와 NP 를 뺀 나머지 둘은? (하나만 써도 됨: '-complete' 로 끝나는 것)",
+       "explain": "P, NP, NP-complete, NP-hard 네 class. 'We classify problems into broadly four classes.'",
+       "src": "18강 (12/3 수업) 1:22",
+       "tags": [
+        "NP"
+       ],
+       "answer": "NP-complete",
+       "alts": [
+        "NPC",
+        "np-complete",
+        "NP complete",
+        "NP-hard",
+        "np-hard"
+       ],
+       "wiki": "P와 NP",
+       "introCard": 0
+      }
+     ],
+     "intro": [
+      {
+       "title": "P 와 NP",
+       "body": "**P** = 다항 시간에 풀 수 있는 decision problem. **NP** = Non-deterministic Polynomial — 답 후보를 받으면 맞는지 다항 시간에 **검증**할 수 있는 문제. 'non-polynomial' 이 아니다. P ⊆ NP. sorting 은 decision problem 이 아니라 NP 를 논할 대상이 아니고, sortedness 는 NP.",
+       "src": "19강 p.45 · 12/3 수업"
+      },
+      {
+       "title": "reduction A ≤p B",
+       "body": "A 의 입력을 B 의 입력으로 바꾸는 함수 f(다항 시간)가 있어 A 의 yes/no = B(f(x)) 의 yes/no 이면 A ≤p B: **A 는 B 보다 쉽다.** 결론은 두 방향뿐: B ∈ P ⇒ A ∈ P, A ∉ P ⇒ B ∉ P.",
+       "src": "19강 p.46 · 12/3 수업"
+      }
+     ]
+    },
+    {
+     "id": "u18b",
+     "title": "NP-complete 증명 레시피 · SAT",
+     "items": [
+      {
+       "id": "u18b-01",
+       "type": "cloze",
+       "q": "B 가 NP-complete 이려면 (1) B ∈ ___ (2) 모든 A ∈ NP 에 대해 A ≤p ___ . (2) 만 만족하면 B 는 ___ 이다.",
+       "explain": "NP-complete = NP 안에서 가장 어려운 문제들. NP-hard 는 '적어도 NP 의 모든 문제만큼 어렵다' 는 조건만 있고 NP 에 속할 필요는 없다(TSP 최적화 문제처럼).",
+       "src": "19강 p.47",
+       "tags": [
+        "NPC"
+       ],
+       "answer": [
+        "NP",
+        "B",
+        "NP-hard"
+       ],
+       "bank": [
+        "NP",
+        "B",
+        "NP-hard",
+        "P",
+        "A",
+        "NP-complete",
+        "NP-easy"
+       ],
+       "wiki": "NP-complete와 NP-hard",
+       "introCard": 0
+      },
+      {
+       "id": "u18b-02",
+       "type": "mc",
+       "q": "NP-complete 증명에서 조건 (1) B ∈ NP 를 보이는 방법은?",
+       "explain": "'This is the easy part.' 예: 정점 나열이 Hamiltonian cycle 인지는 다항 시간에 확인된다.",
+       "src": "18강 (12/3 수업) 9:24",
+       "tags": [
+        "NPC",
+        "proof"
+       ],
+       "choices": [
+        "B 를 푸는 다항 시간 알고리즘을 만든다",
+        "답 후보(certificate)를 받아 맞는지 다항 시간에 확인하는 verification algorithm 을 만든다",
+        "SAT 을 B 로 reduce 한다",
+        "B 를 SAT 으로 reduce 한다"
+       ],
+       "answer": 1,
+       "wiki": "NP-complete 증명 레시피",
+       "introCard": 1
+      },
+      {
+       "id": "u18b-03",
+       "type": "mc",
+       "q": "조건 (2) '모든 A ∈ NP 에 대해 A ≤p B' 를 실제로 보이는 방법은?",
+       "explain": "NP 의 모든 문제를 셀 수는 없으니 불가능하다. 알려진 NP-complete 문제 A 는 이미 모든 NP 문제가 A 로 reduce 되므로, A ≤p B 하나만 보이면 ≤p 의 transitivity 로 (2) 가 성립한다. 방향 주의: 알려진 문제 → 새 문제 B.",
+       "src": "18강 (12/3 수업) 11:01–13:09",
+       "prof": true,
+       "tags": [
+        "NPC",
+        "proof",
+        "trap"
+       ],
+       "choices": [
+        "NP 의 문제를 하나씩 전부 B 로 reduce 한다",
+        "이미 NP-complete 로 알려진 문제 하나를 골라 그것을 B 로 다항 시간 reduce 한다",
+        "B 를 이미 알려진 NP-complete 문제로 reduce 한다",
+        "B 의 verifier 가 다항 시간임을 보인다"
+       ],
+       "answer": 1,
+       "wiki": "NP-complete 증명 레시피",
+       "introCard": 0
+      },
+      {
+       "id": "u18b-04",
+       "type": "tf",
+       "q": "새 문제 B 가 NP-hard 임을 보이려면 B 를 이미 알려진 NP-complete 문제로 reduce 하면 된다(B ≤p 3-CNF-SAT).",
+       "explain": "방향이 거꾸로다. B ≤p 3-CNF-SAT 은 'B 가 3-CNF-SAT 보다 쉽다' 는 뜻이라 B 가 어렵다는 증거가 안 된다. 필요한 건 3-CNF-SAT ≤p B.",
+       "src": "18강 (12/3 수업) 12:20",
+       "tags": [
+        "NPC",
+        "trap"
+       ],
+       "answer": false,
+       "wiki": "NP-complete 증명 레시피",
+       "introCard": 0
+      },
+      {
+       "id": "u18b-05",
+       "type": "order",
+       "q": "[증명 칸 채우기] 문제 B 가 NP-complete 임을 보이는 순서",
+       "explain": "교수 정리(48:24): 'First, prove that it is in the NP class … Second, catch one NP-complete problem and transform the input into the problem we need.'",
+       "src": "18강 (12/3 수업) 48:24",
+       "prof": true,
+       "tags": [
+        "NPC",
+        "proof"
+       ],
+       "answer": [
+        "B 의 답 후보(certificate)를 다항 시간에 검증하는 알고리즘을 보여 B ∈ NP",
+        "이미 NP-complete 로 알려진 문제 A 를 하나 고른다",
+        "A 의 입력을 B 의 입력으로 바꾸는 함수 f 를 만들고, A 가 yes ⇔ B(f(x)) 가 yes 임을 보인다",
+        "f 가 다항 시간에 계산됨을 보여 A ≤p B, 따라서 B 는 NP-complete"
+       ],
+       "wiki": "NP-complete 증명 레시피",
+       "introCard": 1
+      },
+      {
+       "id": "u18b-06",
+       "type": "mc",
+       "q": "reduction 없이 처음으로 NP-complete 임이 증명된 문제는?",
+       "explain": "첫 문제는 비교할 NP-complete 문제가 없었으니 reduction 을 쓸 수 없었다. 그 뒤 Circuit-SAT → SAT → 3-CNF-SAT → Clique → Vertex cover … 로 reduction 사슬이 이어진다.",
+       "src": "18강 (12/3 수업) 15:17",
+       "tags": [
+        "NPC",
+        "SAT"
+       ],
+       "choices": [
+        "3-CNF-SAT",
+        "Circuit satisfiability (Circuit-SAT)",
+        "Clique",
+        "Traveling salesman"
+       ],
+       "answer": 1,
+       "wiki": "NP-complete 증명 레시피",
+       "introCard": 1
+      },
+      {
+       "id": "u18b-07",
+       "type": "mc",
+       "q": "satisfiability(SAT) 문제는?",
+       "explain": "'Given a logical expression, find an assignment of values, true or false, to variable $x_i$ that causes this logical expression true.'",
+       "src": "18강 (12/3 수업) 21:24",
+       "tags": [
+        "SAT"
+       ],
+       "choices": [
+        "논리식을 최소 개수의 연산으로 줄이기",
+        "주어진 논리식을 참으로 만드는 변수 $x_i$ 의 true/false 할당이 있는지",
+        "모든 할당에서 참인지",
+        "회로의 gate 수 세기"
+       ],
+       "answer": 1,
+       "wiki": "SAT와 3-CNF-SAT",
+       "introCard": 2
+      },
+      {
+       "id": "u18b-08",
+       "type": "cloze",
+       "q": "CNF(conjunctive normal form) 는 clause 들을 ___ 로 묶고, 각 clause 안의 literal 은 ___ 로만 묶은 식이다. 3-CNF 는 clause 마다 literal 이 정확히 ___ 개.",
+       "explain": "예: $(x_1\\lor\\lnot x_2\\lor\\lnot x_3)\\land(\\lnot x_1\\lor x_2\\lor x_3)\\land(x_1\\lor x_2\\lor x_3)$. literal 은 변수나 그 부정.",
+       "src": "18강 (12/3 수업) 23:04",
+       "tags": [
+        "SAT",
+        "CNF"
+       ],
+       "answer": [
+        "AND",
+        "OR",
+        "3"
+       ],
+       "bank": [
+        "AND",
+        "OR",
+        "3",
+        "XOR",
+        "NOT",
+        "2"
+       ],
+       "wiki": "SAT와 3-CNF-SAT",
+       "introCard": 2
+      },
+      {
+       "id": "u18b-09",
+       "type": "match",
+       "q": "문제와 class 를 짝지어라",
+       "explain": "literal 이 2개냐 3개냐, shortest 냐 longest 냐 한 단어 차이로 class 가 갈린다. 'Interestingly, 2CNF is in P class. But 3CNF is in NP-complete.'",
+       "src": "18강 (12/3 수업) 19:27, 24:53",
+       "prof": true,
+       "tags": [
+        "NPC"
+       ],
+       "pairs": [
+        [
+         "2-CNF-SAT",
+         "P"
+        ],
+        [
+         "3-CNF-SAT",
+         "NP-complete"
+        ],
+        [
+         "shortest simple path",
+         "P (Dijkstra 등)"
+        ],
+        [
+         "longest simple path",
+         "NP-complete (가장 긴 경로)"
+        ]
+       ],
+       "wiki": "SAT와 3-CNF-SAT"
+      },
+      {
+       "id": "u18b-10",
+       "type": "mc",
+       "q": "Euler tour 와 Hamiltonian cycle 에 대한 설명으로 옳은 것은?",
+       "explain": "Euler tour 는 vertex 는 여러 번 지나도 되고 edge 를 한 번씩, Hamiltonian 은 반대로 vertex 를 한 번씩. 'This simple difference makes a huge difference.'",
+       "src": "18강 (12/3 수업) 20:03",
+       "tags": [
+        "NPC",
+        "trap"
+       ],
+       "choices": [
+        "Euler tour 는 모든 vertex 를 정확히 한 번 지나고 NP-complete 이다",
+        "Euler tour 는 모든 edge 를 정확히 한 번 지나고 다항 시간에 풀리며, Hamiltonian cycle 은 모든 vertex 를 정확히 한 번 지나고 NP-complete 이다",
+        "둘 다 다항 시간에 풀린다",
+        "둘 다 NP-complete 이다"
+       ],
+       "answer": 1,
+       "wiki": "Euler tour와 Hamiltonian cycle",
+       "introCard": 3
+      },
+      {
+       "id": "u18b-11",
+       "type": "num",
+       "q": "clause $(x_1\\lor x_2\\lor x_3\\lor x_4\\lor x_5\\lor x_6)$ 하나를 새 변수 $y$ 를 넣어 literal 3개짜리 clause 들로 쪼개어 satisfiability 를 보존하려 한다. ($x_1\\lor x_2\\lor y_1$)$\\land$($\\lnot y_1\\lor x_3\\lor y_2$)$\\land$… 방식으로 쪼개면 clause 는 몇 개가 되나?",
+       "explain": "literal $k$ 개 → clause $k-2$ 개, 새 변수 $k-3$ 개. $k=6$: $(x_1\\lor x_2\\lor y_1)(\\lnot y_1\\lor x_3\\lor y_2)(\\lnot y_2\\lor x_4\\lor y_3)(\\lnot y_3\\lor x_5\\lor x_6)$ 4개. 원래 clause 의 어떤 $x$ 가 참이면 $y$ 들을 그 앞은 참, 뒤는 거짓으로 두면 전부 참이 되고, $x$ 가 모두 거짓이면 $y$ 사슬이 어딘가에서 끊겨 거짓이 된다.",
+       "src": "18강 (12/3 수업) 28:00–35:42",
+       "diff": 2,
+       "tags": [
+        "CNF",
+        "trace"
+       ],
+       "answer": 4,
+       "tol": 0,
+       "wiki": "SAT와 3-CNF-SAT",
+       "introCard": 2
+      },
+      {
+       "id": "u18b-12",
+       "type": "mc",
+       "q": "literal 이 2개뿐인 clause $(x\\lor y)$ 를 3-CNF 에 맞추는 방법으로 수업에서 쓴 것은?",
+       "explain": "'Just make the replica.' OR 로 묶여 있으니 같은 literal 을 하나 더 넣어도 참·거짓이 그대로다. 새 변수 z 를 그냥 넣으면 z=true 로 원래 거짓이던 식도 참이 되어 satisfiability 가 깨진다. $(x\\lor y\\lor\\lnot y)$ 는 항상 참.",
+       "src": "18강 (12/3 수업) 26:37",
+       "tags": [
+        "CNF",
+        "trap"
+       ],
+       "choices": [
+        "새 변수 z 를 넣어 $(x\\lor y\\lor z)$",
+        "literal 하나를 복제해 $(x\\lor y\\lor y)$",
+        "clause 를 지운다",
+        "$(x\\lor y\\lor\\lnot y)$"
+       ],
+       "answer": 1,
+       "wiki": "SAT와 3-CNF-SAT",
+       "introCard": 2
+      }
+     ],
+     "intro": [
+      {
+       "title": "NP-complete 와 NP-hard",
+       "body": "B 가 NP-complete ⇔ (1) B ∈ NP (2) 모든 A ∈ NP 가 A ≤p B. (2) 만 있으면 NP-hard. NP-complete 문제 하나라도 다항 시간에 풀리면 P = NP.",
+       "src": "19강 p.47"
+      },
+      {
+       "title": "증명 레시피",
+       "body": "(1) certificate 를 다항 시간에 확인하는 verifier → B ∈ NP. (2) NP 문제를 다 셀 수 없으니 **이미 알려진 NP-complete 문제 하나 A 를 골라 A ≤p B** (방향: 알려진 것 → 새 것). 사슬: Circuit-SAT(첫 문제) → SAT → 3-CNF-SAT → Clique → …",
+       "src": "12/3 수업 9:00–15:21"
+      },
+      {
+       "title": "SAT · CNF · 3-CNF",
+       "body": "SAT: 논리식을 참으로 만드는 true/false 할당이 있나. CNF = (OR 로 묶은 clause) 들을 AND. 3-CNF = clause 마다 literal 정확히 3개 — NP-complete, 2-CNF 는 P. 짧은 clause 는 literal 복제 $(x\\lor y\\lor y)$, 긴 clause 는 새 변수 $y$ 로 쪼갠다: $(x_1\\lor x_2\\lor y_1)(\\lnot y_1\\lor x_3\\lor y_2)\\dots$ — literal $k$ 개 → clause $k-2$ 개.",
+       "src": "12/3 수업 21:14–35:59"
+      },
+      {
+       "title": "한 단어 차이",
+       "body": "shortest simple path (P) vs longest simple path (NP-complete). Euler tour = 모든 **edge** 한 번 (P) vs Hamiltonian cycle = 모든 **vertex** 한 번 (NP-complete).",
+       "src": "12/3 수업 19:27–21:00"
+      }
+     ]
+    },
+    {
+     "id": "u18c",
+     "title": "3-CNF-SAT ≤p CLIQUE",
+     "items": [
+      {
+       "id": "u18c-01",
+       "type": "mc",
+       "q": "graph G 의 clique 는?",
+       "explain": "complete subgraph. 서로 edge 가 없는 집합은 independent set, 모든 edge 를 덮는 집합은 vertex cover.",
+       "src": "18강 (12/3 수업) 36:32",
+       "tags": [
+        "clique"
+       ],
+       "choices": [
+        "vertex 들의 부분집합으로, 그 안의 모든 두 vertex 사이에 edge 가 있는 것",
+        "cycle 을 이루는 vertex 집합",
+        "서로 edge 가 하나도 없는 vertex 집합",
+        "모든 edge 를 덮는 vertex 집합"
+       ],
+       "answer": 0,
+       "wiki": "clique",
+       "introCard": 0
+      },
+      {
+       "id": "u18c-02",
+       "type": "mc",
+       "q": "CLIQUE 의 decision problem 형태는?",
+       "explain": "optimization = 최대 clique 찾기, decision = 'does G have a clique of size k'. decision 을 k 를 바꿔 가며 부르면 optimization 도 풀린다. P·NP 는 decision problem 기준.",
+       "src": "18강 (12/3 수업) 36:52",
+       "tags": [
+        "clique",
+        "decision"
+       ],
+       "choices": [
+        "가장 큰 clique 를 찾아라",
+        "G 에 크기 k 인 clique 가 있는가?",
+        "clique 개수를 세라",
+        "G 가 complete graph 인가?"
+       ],
+       "answer": 1,
+       "wiki": "clique",
+       "introCard": 0
+      },
+      {
+       "id": "u18c-03",
+       "type": "mc",
+       "q": "CLIQUE ∈ NP 를 보이는 verification algorithm 은?",
+       "explain": "'Verifier verifies that all pairs of vertices there exists an edge in E.' 쌍이 $\\binom k2$ 개라 다항 시간이다. 모든 부분집합을 다 보는 건 검증이 아니라 푸는 것이고 지수 시간.",
+       "src": "18강 (12/3 수업) 38:06",
+       "tags": [
+        "clique",
+        "NP"
+       ],
+       "choices": [
+        "모든 k-부분집합을 다 만들어 본다",
+        "certificate 로 받은 vertex k 개의 모든 쌍에 edge 가 있는지 확인한다 — $O(k^2)$ 쌍",
+        "BFS 로 연결성을 확인한다",
+        "3-CNF 로 바꿔 SAT 을 푼다"
+       ],
+       "answer": 1,
+       "wiki": "clique",
+       "introCard": 0
+      },
+      {
+       "id": "u18c-04",
+       "type": "cloze",
+       "q": "[빈칸 의사코드] 3-CNF 식 φ(clause m 개) → graph G 만들기: clause 하나마다 vertex ___ 개짜리 cluster 를 만들고 vertex 에 literal 을 붙인다. ___ cluster 안의 vertex 끼리는 연결하지 않는다. 다른 cluster 의 두 vertex 는 서로 ___ 하지 않으면(x 와 ¬x 가 아니면) edge 로 잇는다. k = ___ .",
+       "explain": "'If φ has m clauses, we create a graph with m clusters of three nodes … set k = m … connect nodes in different clusters whenever they are not contradictory.'",
+       "src": "18강 (12/3 수업) 42:04",
+       "prof": true,
+       "tags": [
+        "clique",
+        "reduction",
+        "빈칸"
+       ],
+       "answer": [
+        "3",
+        "같은",
+        "contradict",
+        "m"
+       ],
+       "bank": [
+        "3",
+        "같은",
+        "contradict",
+        "m",
+        "2",
+        "다른",
+        "인접",
+        "n",
+        "3m"
+       ],
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 1
+      },
+      {
+       "id": "u18c-05",
+       "type": "num",
+       "q": "φ = $(x_1\\lor\\lnot x_2\\lor\\lnot x_3)\\land(\\lnot x_1\\lor x_2\\lor x_3)\\land(x_1\\lor x_2\\lor x_3)$ 로 CLIQUE 입력 그래프를 만들 때 k 는?",
+       "explain": "k = clause 수 m = 3. 각 cluster 에서 정확히 한 vertex 씩(참이 된 literal 하나) 골라야 clique 가 되기 때문.",
+       "src": "18강 (12/3 수업) 45:14",
+       "tags": [
+        "clique",
+        "trace"
+       ],
+       "answer": 3,
+       "tol": 0,
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 0
+      },
+      {
+       "id": "u18c-06",
+       "type": "num",
+       "q": "φ = $(x_1\\lor\\lnot x_2\\lor\\lnot x_3)\\land(\\lnot x_1\\lor x_2\\lor x_3)\\land(x_1\\lor x_2\\lor x_3)$ 로 만든 그래프의 edge 는 모두 몇 개인가?",
+       "explain": "서로 다른 cluster 사이 vertex 쌍은 cluster 쌍 3개 × $3\\cdot 3$ = 27 개. 모순 쌍(x 와 ¬x)을 뺀다. C1–C2: $x_1$–$\\lnot x_1$, $\\lnot x_2$–$x_2$, $\\lnot x_3$–$x_3$ 3개. C1–C3: $\\lnot x_2$–$x_2$, $\\lnot x_3$–$x_3$ 2개($x_1$–$x_1$ 은 같은 literal 이라 모순 아님). C2–C3: $\\lnot x_1$–$x_1$ 1개. 27 − 6 = 21. 같은 cluster 안은 처음부터 세지 않는다.",
+       "src": "18강 (12/3 수업) 43:11",
+       "diff": 3,
+       "tags": [
+        "clique",
+        "trace"
+       ],
+       "answer": 21,
+       "tol": 0,
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 1
+      },
+      {
+       "id": "u18c-07",
+       "type": "tf",
+       "q": "3-CNF → CLIQUE 그래프에서, 같은 cluster 안의 두 vertex 는 literal 이 모순이 아니어도 edge 로 잇지 않는다.",
+       "explain": "'We do not connect any node in the same cluster.' 그래서 clique 는 cluster 마다 vertex 를 최대 하나만 가질 수 있고, 크기 m clique = cluster 마다 정확히 하나.",
+       "src": "18강 (12/3 수업) 44:05",
+       "tags": [
+        "clique"
+       ],
+       "answer": true,
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 1
+      },
+      {
+       "id": "u18c-08",
+       "type": "mc",
+       "q": "φ = $(x_1\\lor\\lnot x_2\\lor\\lnot x_3)\\land(\\lnot x_1\\lor x_2\\lor x_3)\\land(x_1\\lor x_2\\lor x_3)$ 에서 할당 $x_1=0, x_2=0, x_3=1$ 은 φ 를 만족한다. 대응하는 크기 3 clique 로 옳은 것은?",
+       "explain": "clause 마다 참이 된 literal 하나씩: C1 은 $\\lnot x_2$(참), C2 는 $x_3$, C3 는 $x_3$. 셋은 서로 모순이 아니고 다른 cluster 라 모두 연결 → clique. ② 는 $x_1$ 이 거짓이라 C1 에서 고를 수 없고, ③ 은 $\\lnot x_3$–$x_3$ 모순, ④ 는 $\\lnot x_1$–$x_1$ 모순.",
+       "src": "18강 (12/3 수업) 46:01",
+       "diff": 2,
+       "tags": [
+        "clique",
+        "trace"
+       ],
+       "choices": [
+        "C1 의 $\\lnot x_2$, C2 의 $x_3$, C3 의 $x_3$",
+        "C1 의 $x_1$, C2 의 $x_2$, C3 의 $x_3$",
+        "C1 의 $\\lnot x_3$, C2 의 $x_3$, C3 의 $x_3$",
+        "C1 의 $\\lnot x_2$, C2 의 $\\lnot x_1$, C3 의 $x_1$"
+       ],
+       "answer": 0,
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 1
+      },
+      {
+       "id": "u18c-09",
+       "type": "order",
+       "q": "[증명 칸 채우기] 'φ 가 satisfiable ⇒ G 에 크기 k(=m) clique 가 있다' 를 순서대로",
+       "explain": "반대 방향(clique ⇒ satisfiable)은 clique 의 vertex 가 cluster 마다 하나씩이고 서로 모순이 없으니 그 literal 들을 참으로 두는 할당이 존재한다는 논리. 변환 자체는 vertex $3m$ 개, 쌍 $O(m^2)$ 라 다항 시간.",
+       "src": "18강 (12/3 수업) 46:09",
+       "tags": [
+        "clique",
+        "proof"
+       ],
+       "answer": [
+        "φ 를 만족하는 할당을 하나 잡는다",
+        "각 clause 에는 참인 literal 이 적어도 하나 있으니, cluster 마다 참인 literal 의 vertex 를 하나씩 고른다 (m 개)",
+        "고른 vertex 들은 모두 참인 literal 이라 x 와 ¬x 가 함께 있을 수 없다 — 서로 모순이 아니다",
+        "서로 다른 cluster 이고 모순이 아니므로 모든 쌍이 edge 로 이어져 있다 → 크기 m clique"
+       ],
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 0
+      },
+      {
+       "id": "u18c-10",
+       "type": "mc",
+       "q": "3-CNF-SAT ≤p CLIQUE 를 보였다. 이로써 증명된 것은?",
+       "explain": "알려진 NP-complete 문제(3-CNF-SAT)를 새 문제(CLIQUE)로 다항 시간 reduce → CLIQUE 는 조건 (2) 를 만족해 NP-hard. verifier 로 CLIQUE ∈ NP 도 보였으니 NP-complete.",
+       "src": "18강 (12/3 수업) 47:07",
+       "tags": [
+        "clique",
+        "NPC"
+       ],
+       "choices": [
+        "3-CNF-SAT 이 NP-complete",
+        "CLIQUE 가 NP-hard (CLIQUE ∈ NP 와 합쳐 NP-complete)",
+        "CLIQUE ∈ P",
+        "P = NP"
+       ],
+       "answer": 1,
+       "wiki": "3-CNF-SAT에서 CLIQUE로 환원",
+       "introCard": 0
+      },
+      {
+       "id": "u18c-11",
+       "type": "tf",
+       "q": "어떤 NP-complete 문제 하나라도 다항 시간 알고리즘이 발견되면 P = NP 이다.",
+       "explain": "모든 NP 문제가 그 NP-complete 문제로 다항 시간 reduce 되니, 전부 다항 시간에 풀린다. 아직 그런 알고리즘은 없고, 없다는 증명도 없다(open problem).",
+       "src": "19강 p.47",
+       "tags": [
+        "NPC"
+       ],
+       "answer": true,
+       "wiki": "NP-complete와 NP-hard"
+      },
+      {
+       "id": "u18c-12",
+       "type": "tf",
+       "q": "NP-complete 문제에는 다항 시간 알고리즘이 존재할 수 없다는 것이 증명되어 있다.",
+       "explain": "'No one has ever proven that no polynomial time algorithm can exist for any NP-Complete problem.' 발견되지 않았을 뿐, 불가능하다는 증명도 없다. P vs NP 가 열린 문제인 이유.",
+       "src": "19강 p.47",
+       "tags": [
+        "NPC",
+        "trap"
+       ],
+       "answer": false,
+       "wiki": "NP-complete와 NP-hard"
+      }
+     ],
+     "intro": [
+      {
+       "title": "CLIQUE",
+       "body": "clique = 모든 두 vertex 가 edge 로 이어진 vertex 부분집합. decision: 'G 에 크기 k clique 가 있나?' verifier: k 개 vertex 의 모든 쌍 $\\binom k2$ 에 edge 가 있는지 확인 → CLIQUE ∈ NP.",
+       "src": "12/3 수업 36:20–39:36"
+      },
+      {
+       "title": "3-CNF → 그래프",
+       "body": "clause $m$ 개 → vertex 3개짜리 cluster $m$ 개(vertex = literal). 같은 cluster 안은 잇지 않고, 다른 cluster 끼리는 **모순(x 와 ¬x)이 아니면** 잇는다. $k = m$. φ 를 만족하는 할당 ⇔ cluster 마다 참인 literal 하나씩 고른 $m$-clique.",
+       "src": "12/3 수업 42:04–47:07"
+      }
+     ]
+    },
+    {
+     "id": "u18d",
+     "title": "총정리 — 비교로 묶기",
+     "items": [
+      {
+       "id": "u18d-01",
+       "type": "match",
+       "q": "최단 경로 알고리즘과 특징을 짝지어라",
+       "explain": "총정리 슬라이드의 recap. BF 는 이웃 정보만으로 갱신하니 distributed, Dijkstra 는 전체 not-sure 중 최소를 골라야 하니 centralized.",
+       "src": "19강 p.27",
+       "tags": [
+        "summary",
+        "shortest path"
+       ],
+       "pairs": [
+        [
+         "BFS",
+         "unweighted 만, $O(n+m)$"
+        ],
+        [
+         "Dijkstra",
+         "음수 weight 불가, $O(n\\log n + m)$, centralized"
+        ],
+        [
+         "Bellman-Ford",
+         "음수 weight 가능, $O(nm)$, distributed"
+        ],
+        [
+         "Floyd-Warshall",
+         "all-pairs shortest paths"
+        ]
+       ],
+       "wiki": "L19 Summary",
+       "introCard": 0
+      },
+      {
+       "id": "u18d-02",
+       "type": "mc",
+       "q": "Dijkstra 와 Bellman-Ford 는 같은 갱신 규칙 $d[v]\\leftarrow\\min(d[v], d[u]+w(u,v))$ 을 쓴다. 차이는?",
+       "explain": "'Instead of picking u cleverly, just update for all of the u's.' 그래서 Dijkstra 는 greedy, BF 는 dynamic programming.",
+       "src": "19강 p.28",
+       "prof": true,
+       "tags": [
+        "summary",
+        "shortest path"
+       ],
+       "choices": [
+        "Dijkstra 는 not-sure 중 d 가 가장 작은 u 하나만 골라 갱신(greedy), BF 는 매 라운드 모든 u 에 대해 갱신(DP)",
+        "Dijkstra 는 DP, BF 는 greedy",
+        "BF 는 음수 weight 를 못 다룬다",
+        "둘은 갱신 규칙이 다르다"
+       ],
+       "answer": 0,
+       "wiki": "L19 Summary",
+       "introCard": 0
+      },
+      {
+       "id": "u18d-03",
+       "type": "tf",
+       "q": "Dijkstra 는 간선 weight 하나가 바뀌면 처음부터 다시 돌려야 하지만, Bellman-Ford 는 바뀐 정보를 이웃에게 계속 전달해 갱신할 수 있다.",
+       "explain": "총정리에서 교수가 짚은 centralized vs distributed 차이. 'Once an edge is updated its weight, we should run the Dijkstra algorithm from scratch.'",
+       "src": "18강 (12/3 수업) 2부 12:18",
+       "tags": [
+        "summary",
+        "shortest path"
+       ],
+       "answer": true,
+       "wiki": "L19 Summary",
+       "introCard": 0
+      },
+      {
+       "id": "u18d-04",
+       "type": "match",
+       "q": "설계 패러다임과 sub-problem graph 모양을 짝지어라",
+       "explain": "교수가 '세 패러다임을 이 그림으로 기억하라' 고 한 슬라이드. DP 의 핵심 = optimal substructure + overlapping sub-problems + memoization.",
+       "src": "19강 p.34–36",
+       "prof": true,
+       "tags": [
+        "summary",
+        "paradigm"
+       ],
+       "pairs": [
+        [
+         "Divide and conquer",
+         "sub-problem 들이 겹치지 않는 tree"
+        ],
+        [
+         "Dynamic programming",
+         "sub-problem 이 겹쳐(overlapping) 여러 곳에서 재사용"
+        ],
+        [
+         "Greedy",
+         "매 단계 sub-problem 하나만 남기며 내려감"
+        ]
+       ],
+       "wiki": "L19 Summary",
+       "introCard": 1
+      },
+      {
+       "id": "u18d-05",
+       "type": "cloze",
+       "q": "DP 의 두 요소: optimal ___ 과 overlapping ___ . 같은 sub-problem 을 한 번만 풀고 표에 저장해 다시 쓰는 것을 ___ 라 한다.",
+       "explain": "'Dynamic programming is not programming in an action movie.' 레시피: (1) optimal substructure 찾기 (2) 최적값 재귀식 (3–5) 표 채우기.",
+       "src": "19강 p.29–30",
+       "tags": [
+        "summary",
+        "DP"
+       ],
+       "answer": [
+        "substructure",
+        "sub-problems",
+        "memoization"
+       ],
+       "bank": [
+        "substructure",
+        "sub-problems",
+        "memoization",
+        "greedy choice",
+        "recursion",
+        "backtracking"
+       ],
+       "wiki": "L19 Summary",
+       "introCard": 1
+      },
+      {
+       "id": "u18d-06",
+       "type": "mc",
+       "q": "greedy 알고리즘 정확성 증명의 핵심 문장은?",
+       "explain": "'At every step, there exists an optimal solution consistent with the choices we've made so far.' 보통 induction 으로 보인다. 만들기는 쉽고 증명이 어렵다.",
+       "src": "19강 p.32–33",
+       "tags": [
+        "summary",
+        "greedy",
+        "proof"
+       ],
+       "choices": [
+        "모든 경우를 다 시도해 보았다",
+        "매 단계마다, 지금까지의 선택과 일치하는 optimal solution 이 존재한다 (선택이 성공을 배제하지 않는다)",
+        "sub-problem 이 겹친다",
+        "답이 항상 유일하다"
+       ],
+       "answer": 1,
+       "wiki": "L19 Summary",
+       "introCard": 1
+      },
+      {
+       "id": "u18d-07",
+       "type": "mc",
+       "q": "Prim 과 Kruskal 비교로 옳은 것은?",
+       "explain": "둘 다 'cut 을 건너는 light edge 는 safe' 라는 같은 논리의 greedy. Prim $O(m\\log n)$(RB tree) / $O(m+n\\log n)$(Fibonacci heap), Kruskal $O(m\\log n)$(union-find), weight 를 radixSort 할 수 있으면 거의 $O(m)$.",
+       "src": "19강 p.37–38",
+       "tags": [
+        "summary",
+        "MST"
+       ],
+       "choices": [
+        "Prim 은 forest 를 합치고 Kruskal 은 tree 하나를 키운다",
+        "Prim 은 tree 하나를 키워 dense graph 에 유리하고, Kruskal 은 union-find 로 forest 를 합쳐 sparse graph 에 유리하다",
+        "Prim 은 DP, Kruskal 은 greedy",
+        "Kruskal 만 cut property 로 정확성을 보인다"
+       ],
+       "answer": 1,
+       "wiki": "L19 Summary",
+       "introCard": 2
+      },
+      {
+       "id": "u18d-08",
+       "type": "mc",
+       "q": "Prim 과 Dijkstra 의 관계로 총정리에서 언급된 것은?",
+       "explain": "Dijkstra 는 $d[v]\\leftarrow\\min(d[v], d[u]+w)$, Prim 은 $key[v]\\leftarrow\\min(key[v], w(u,v))$.",
+       "src": "18강 (12/3 수업) 2부 16:02",
+       "tags": [
+        "summary",
+        "MST"
+       ],
+       "choices": [
+        "전혀 다른 구조",
+        "구조가 같고 갱신 규칙만 다르다 — 하나는 shortest path, 하나는 MST 가 된다",
+        "Prim 은 DP, Dijkstra 는 greedy",
+        "Prim 은 음수 weight 를 못 다룬다"
+       ],
+       "answer": 1,
+       "wiki": "L19 Summary",
+       "introCard": 1
+      },
+      {
+       "id": "u18d-09",
+       "type": "mc",
+       "q": "Las Vegas 와 Monte Carlo 알고리즘 설명으로 옳은 것은?",
+       "explain": "Monte Carlo 는 반복해서 성공 확률을 올린다(boosting). Karger: $\\binom n2\\ln(1/\\delta)$ 번 반복하면 확률 $1-\\delta$ 로 min cut.",
+       "src": "19강 p.12, 39–42",
+       "tags": [
+        "summary",
+        "randomized"
+       ],
+       "choices": [
+        "Las Vegas 는 항상 빠르지만 틀릴 수 있다(Karger)",
+        "Las Vegas 는 항상 맞고 보통 빠르며(randomized QuickSort), Monte Carlo 는 항상 빠르지만 틀릴 수 있다(Karger)",
+        "Monte Carlo 는 반복해도 성공 확률이 오르지 않는다",
+        "둘 다 항상 정답을 보장한다"
+       ],
+       "answer": 1,
+       "wiki": "L19 Summary",
+       "introCard": 2
+      },
+      {
+       "id": "u18d-10",
+       "type": "tf",
+       "q": "global minimum cut 은 Karger, minimum s–t cut 은 max s–t flow 와 값이 같아서 Ford-Fulkerson 으로 구한다.",
+       "explain": "'minimum s-t cut is the same as maximum s-t flow! Ford-Fulkerson can find them!'",
+       "src": "19강 p.39",
+       "tags": [
+        "summary",
+        "flow"
+       ],
+       "answer": true,
+       "wiki": "L19 Summary",
+       "introCard": 2
+      },
+      {
+       "id": "u18d-11",
+       "type": "mc",
+       "q": "comparison-based sorting 의 lower bound $\\Omega(n\\log n)$ 을 증명할 때 쓴 도구는?",
+       "explain": "leaf 가 $n!$ 개 이상인 binary tree 의 높이 ≥ $\\log n! = \\Omega(n\\log n)$. RadixSort 처럼 비교를 안 쓰면 $O(n)$ 도 가능.",
+       "src": "19강 p.13",
+       "tags": [
+        "summary",
+        "sorting"
+       ],
+       "choices": [
+        "master theorem",
+        "decision tree",
+        "potential function",
+        "reduction"
+       ],
+       "answer": 1,
+       "wiki": "L19 Summary",
+       "introCard": 2
+      },
+      {
+       "id": "u18d-12",
+       "type": "tf",
+       "q": "12/3 수업 공지에 따르면 기말고사 범위는 중간고사 이후(그래프 알고리즘부터) 내용이다.",
+       "explain": "수업 끝 공지: '기말고사 범위는 중간고사 이후부터'. 12/8(화) 13:00–14:30 E7 242, 교수는 출장이라 TA 가 감독.",
+       "src": "18강 (12/3 수업) 2부 24:34",
+       "tags": [
+        "summary",
+        "exam"
+       ],
+       "answer": true,
+       "wiki": "L19 Summary"
+      }
+     ],
+     "intro": [
+      {
+       "title": "최단 경로 넷",
+       "body": "BFS(unweighted, $O(n+m)$) · Dijkstra(음수 X, $O(n\\log n+m)$, greedy, centralized) · Bellman-Ford(음수 O, $O(nm)$, DP, distributed) · Floyd-Warshall(APSP, DP). Dijkstra 와 BF 는 갱신 규칙이 같고, Dijkstra 는 u 하나를 골라, BF 는 모든 u 를 갱신.",
+       "src": "19강 p.27–28"
+      },
+      {
+       "title": "세 패러다임",
+       "body": "D&C = 겹치지 않는 sub-problem tree. DP = 겹치는 sub-problem + optimal substructure + memoization. Greedy = 선택을 확정하고 되돌리지 않음, '지금까지의 선택과 일치하는 optimal solution 이 있다' 를 induction 으로.",
+       "src": "19강 p.29–36"
+      },
+      {
+       "title": "MST · cut · 랜덤",
+       "body": "Prim(tree 하나, dense) vs Kruskal(forest, union-find, sparse), 둘 다 light edge 가 safe. Prim 과 Dijkstra 는 구조가 같다. Las Vegas(항상 맞음, QuickSort) vs Monte Carlo(항상 빠름, Karger — 반복으로 성공 확률↑). min s–t cut = max flow (Ford-Fulkerson).",
+       "src": "19강 p.37–43"
       }
      ]
     }
