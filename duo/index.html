@@ -1884,6 +1884,42 @@ body.bed #intro .ibody { font-size: 19px; }
     if (!m.length) return toast('아직 틀린 문항이 없어요');
     startSession('mistakes', m, { title: '오답 복습' });
   }
+  /* ---------- 단원만 복습 (unit.focus, 2026-12-05: 심리 모의고사형 · 운체 Vocabulary) ---------- */
+  function focusUnits(cd) { return ((cd.C && cd.C.units) || []).filter(function (u) { return u.focus; }); }
+  function unitItems(cd, u) { return cd.items.filter(function (it) { return it._u === u.id; }); }
+  function unitMistakes(cd, u) {
+    return D.mistakes(cd.log, Date.now(), 7, 12 * 3600e3).filter(function (m) { var it = cd.byId[m.id]; return it && it._u === u.id; });
+  }
+  function startUnitReview(cd, u) {
+    var items = unitItems(cd, u), r = D.pickReview(items, cd.st, Date.now(), 15);
+    if (!r.items.length) {
+      var L = cd.lessons.filter(function (x) { return x.u.id === u.id && unseenOf(x).length; })[0];
+      if (L) { toast('아직 푼 문항이 없어 이 단원의 첫 레슨부터 시작합니다'); return startLesson(L); }
+      return toast('이 단원에 풀 문항이 없어요');
+    }
+    if (r.fallback) toast('복습할 때가 된 문항이 없어 이 단원의 약한 문항으로 연습합니다');
+    setCur(cd.id);
+    startSession('review', r.items, { title: u.title + ' · 복습', cid: cd.id });
+  }
+  function startUnitMistakes(cd, u) {
+    var m = unitMistakes(cd, u).sort(function (a, b) { return b.count - a.count; }).map(function (x) { return cd.byId[x.id]; }).slice(0, 15);
+    if (!m.length) return toast('이 단원에서 최근 7일 동안 틀린 문항이 없어요 (12시간 안에 오답 연습한 문항은 쉼)');
+    setCur(cd.id);
+    startSession('mistakes', m, { title: u.title + ' · 오답', cid: cd.id });
+  }
+  function focusCards(cd) {
+    var now = Date.now();
+    return focusUnits(cd).map(function (u) {
+      var items = unitItems(cd, u), due = D.dueCount(items, cd.st, now), mis = unitMistakes(cd, u).length,
+        seen = items.filter(function (it) { return cd.st[it.id] && cd.st[it.id].n; }).length;
+      return h('div', { class: 'card hl' },
+        h('div', { class: 'ctop' }, h('b', null, '🎯 ' + u.title + ' 만'), h('span', { class: 'badge' }, seen + '/' + items.length + ' 풂')),
+        h('p', { class: 'muted small' }, '이 단원 문항만 복습합니다. 복습할 때가 된 문항 ' + due + '개 · 최근 7일 오답 ' + mis + '개.'),
+        h('div', { class: 'row2' },
+          h('button', { class: 'btn primary', onclick: function () { startUnitReview(cd, u); } }, due ? '복습 (' + Math.min(15, due) + ')' : seen ? '약한 문항 연습' : '처음부터 풀기'),
+          h('button', { class: 'btn', disabled: !mis, onclick: function () { startUnitMistakes(cd, u); } }, '오답만 (' + Math.min(15, mis) + ')')));
+    });
+  }
   function startTag(cd, tag) {
     var items = cd.items.filter(function (it) { return (it.tags || []).indexOf(tag) >= 0; })
       .sort(function (a, b) { return (D.acc(cd.st[a.id]) == null ? 1 : D.acc(cd.st[a.id])) - (D.acc(cd.st[b.id]) == null ? 1 : D.acc(cd.st[b.id])); }).slice(0, 12);
@@ -2238,6 +2274,7 @@ body.bed #intro .ibody { font-size: 19px; }
         h('p', { class: 'muted small' }, '네 과목의 복습할 문항을 체감 난이도 가중치대로 섞습니다. 하트가 줄지 않아요.'),
         h('button', { class: 'btn primary', onclick: startMixed }, '섞어서 복습 시작')) : null,
       courseChips(renderReview),
+      focusCards(cd),
       h('div', { class: 'card' },
         h('div', { class: 'ctop' }, h('b', null, '🔁 오늘의 복습' + (HUB ? ' · ' + cd.name : '')), h('span', { class: 'badge' }, due + '개')),
         h('p', { class: 'muted small' }, due ? '간격 복습(Leitner) 일정상 오늘 다시 볼 문항입니다.' : seen ? '복습할 때가 된 문항이 없어요. 대신 정답률 낮은 문항으로 연습합니다.' : '레슨을 먼저 풀면 복습 일정이 생깁니다.'),
