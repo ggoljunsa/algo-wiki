@@ -14839,6 +14839,199 @@
        "src": "HW3·HW4"
       }
      ]
+    },
+    {
+     "id": "umockf",
+     "title": "F. 작년 후기 추정 — Hamiltonian path · greedy 판정",
+     "items": [
+      {
+       "id": "umockf-01",
+       "type": "sa",
+       "q": "A **greedy algorithm** makes, at each step, the choice that looks best right now and never revokes it.\nWhich of the following statements are correct?\n(1) Selection sort is greedy: in step $i$ it picks the minimum of the unsorted part, and that element's position is never changed again. (2) Insertion sort is greedy in the same sense: once an element is placed in the sorted prefix, its position never changes. (3) Kruskal's algorithm is greedy: it irrevocably adds the lightest remaining edge that does not create a cycle. (4) Dijkstra's algorithm is greedy: it marks the not-sure vertex with the smallest $d$ as sure, and that $d$ never changes afterwards. (5) Bellman-Ford is greedy: each round fixes the final distance of exactly one vertex.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 3, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | 매 단계 남은 것 중 최솟값을 골라 자리를 확정하고 번복하지 않는다 → greedy. |\n| (2) | F | 뒤에 오는 원소가 끼어들면 앞에 놓인 원소가 한 칸씩 밀린다 → 놓은 자리가 확정이 아니다. |\n| (3) | T | 15강. 한 번 넣은 간선은 빼지 않는다. |\n| (4) | T | 11강. sure 가 된 정점의 d 는 다시 갱신되지 않는다(음수 간선이 없을 때). |\n| (5) | F | Bellman-Ford 는 DP(12강) — 매 라운드 모든 간선을 relax 하고, 어느 정점을 '확정' 하지 않는다. |",
+       "src": "기말 모의 1회 · 14강 greedy · 작년 후기",
+       "wiki": "greedy algorithm",
+       "tags": [
+        "mock",
+        "circle-all",
+        "greedy",
+        "sorting"
+       ],
+       "answer": "1, 3, 4",
+       "alts": [
+        "1,3,4",
+        "134",
+        "1 3 4",
+        "1→3→4",
+        "1 → 3 → 4",
+        "(1)(3)(4)",
+        "(1),(3),(4)",
+        "(1), (3), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockf-02",
+       "type": "essay",
+       "q": "(a) Explain why selection sort can be called a greedy algorithm but insertion sort cannot. State the greedy choice and why it is safe (why some optimal solution, i.e. the sorted order, agrees with it). (영어 또는 한국어)",
+       "explain": "14강 greedy 틀: ① greedy choice 를 말하고 ② 그것을 포함하는 최적해가 있음을 교환 논증으로(최솟값이 아닌 원소가 그 자리에 있으면 최솟값과 바꿔도 손해 없음 → 실제로는 정렬이 깨진다) ③ 남은 부분 문제가 같은 꼴(나머지 정렬). 작년 시험 후 '왜 selection 을 못 썼지' 라는 후기가 있었다.",
+       "src": "기말 모의 1회 · 14강 · 작년 후기",
+       "wiki": "greedy algorithm",
+       "tags": [
+        "mock",
+        "greedy",
+        "proof"
+       ],
+       "answer": "**Selection sort**: greedy choice = put the minimum of the remaining elements at the next position. It is safe because in the sorted order the smallest remaining element must occupy that position (any element placed there instead would be larger than it, violating sortedness) — an exchange argument. The choice is never revoked.\n**Insertion sort** only places the next element relative to the already-seen elements; a later element can be smaller and shift it, so earlier decisions are revised — no fixed, never-revoked choice.",
+       "introCard": 0
+      },
+      {
+       "id": "umockf-03",
+       "type": "essay",
+       "q": "A **Hamiltonian path** visits every vertex exactly once.\n(a) Give an $O(n+m)$ algorithm that decides whether a **DAG** $G$ has a Hamiltonian path, and justify its correctness. (영어로)",
+       "explain": "핵심 두 문장: ① 해밀턴 경로가 있으면 그 경로 순서가 곧 위상 순서이고 유일하다 → 위상 정렬 결과와 같다 ② 그러니 위상 정렬 한 번 + 인접한 쌍 간선 확인으로 끝, $O(n+m)$.\n일반 그래프의 Hamiltonian path/cycle 은 NP-complete(18강) — 'DFS + visited 배열' 한 번으로는 안 되고, 모든 경로를 되돌아가며 시도하는 backtracking 은 지수 시간이다. DAG 라서 다항 시간이 된다는 점이 이 문제의 포인트. 작년 시험 후기에 'DFS 로 다 해 봄 / 아님' 이 오갔던 주제로 추정.",
+       "src": "기말 모의 1회 · 9강 topological sort · 18강 · CLRS 22.4 · 작년 후기",
+       "wiki": "topological sort",
+       "tags": [
+        "mock",
+        "DAG",
+        "Hamiltonian",
+        "design"
+       ],
+       "answer": "**Algorithm.** Compute a topological order $v_1, v_2, \\dots, v_n$ of $G$ (DFS, decreasing finish time — $O(n+m)$). Then check whether $(v_i, v_{i+1})\\in E$ for every $i=1,\\dots,n-1$ ($O(n+m)$ with adjacency lists, or mark out-neighbors). Answer YES iff all these edges exist; then $v_1\\to\\cdots\\to v_n$ is a Hamiltonian path.\n**Correctness.** (⇐) If all consecutive edges exist, the order itself is a Hamiltonian path. (⇒) Suppose $P=u_1\\to\\cdots\\to u_n$ is a Hamiltonian path. Every edge goes forward in any topological order, so $P$'s order is a topological order; since consecutive vertices of $P$ are joined by edges, this topological order is **unique** (any two vertices are comparable through $P$). Hence the computed order equals $P$ and all consecutive edges exist.",
+       "introCard": 1
+      },
+      {
+       "id": "umockf-04",
+       "type": "sa",
+       "q": "DAG with vertices a, b, c, d, e and edges: a→b, a→c, b→c, c→d, b→e, d→e, a→e.\n(a) Using the topological-order test, write its Hamiltonian path, or write 'none' if it has none. (정점을 → 로 이어서, 예: a → b → …)",
+       "explain": "위상 순서: a → b → c → d → e (이 DAG 은 위상 순서가 하나뿐이다). 이웃한 쌍 a→b, b→c, c→d, d→e 이 모두 간선 → Hamiltonian path **a → b → c → d → e**.",
+       "src": "기말 모의 1회 · 9강 · 18강",
+       "wiki": "topological sort",
+       "tags": [
+        "mock",
+        "DAG",
+        "Hamiltonian",
+        "trace"
+       ],
+       "answer": "a → b → c → d → e",
+       "alts": [
+        "a b c d e",
+        "a,b,c,d,e",
+        "a, b, c, d, e",
+        "abcde",
+        "a→b→c→d→e"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockf-05",
+       "type": "sa",
+       "q": "DAG with vertices a, b, c, d, e and edges: a→b, a→c, b→d, c→d, d→e, c→e.\n(a) Does it have a Hamiltonian path? If yes write it, otherwise write 'none'. (예: a → b → … 또는 none)",
+       "explain": "위상 순서 하나: a → b → c → d → e. 이웃한 쌍 중 b→c 간선이 없다 → **none**. (b 와 c 사이에 어느 방향 간선도 없어 위상 순서가 둘 이상 = 순서가 유일하지 않으면 해밀턴 경로가 없다.) 모든 순열로 확인.",
+       "src": "기말 모의 1회 · 9강 · 18강",
+       "wiki": "topological sort",
+       "tags": [
+        "mock",
+        "DAG",
+        "Hamiltonian",
+        "trace"
+       ],
+       "answer": "none",
+       "alts": [
+        "no",
+        "None",
+        "없음",
+        "no path"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockf-06",
+       "type": "sa",
+       "q": "Undirected graph with vertices A–F and edges: A–B, A–F, B–C, B–E, C–D, D–E, E–F, D–F.\n(a) Find a Hamiltonian cycle starting and ending at A. (예: A → B → … → A)",
+       "explain": "가능한 Hamiltonian cycle 은 방향만 다른 두 개: A → B → C → D → E → F → A / A → F → E → D → C → B → A.\n손으로 찾을 때는 차수 2 인 정점부터 본다 — A 는 A–B, A–F 를, C 는 B–C, C–D 를 반드시 쓴다. 그러면 B 는 이미 간선 두 개라 B–E 는 못 쓰고, D 다음은 E 또는 F: D→F→E 는 E→A 간선이 없어 막히고 D→E→F→A 만 닫힌다. (일반 그래프에서는 이런 backtracking 이 지수 시간이고, 그래서 HAM-CYCLE 은 NP-complete.)",
+       "src": "기말 모의 1회 · 18강 Hamiltonian cycle",
+       "wiki": "Euler tour와 Hamiltonian cycle",
+       "tags": [
+        "mock",
+        "Hamiltonian",
+        "trace"
+       ],
+       "answer": "A → B → C → D → E → F → A",
+       "alts": [
+        "A → F → E → D → C → B → A",
+        "ABCDEFA",
+        "AFEDCBA",
+        "A,B,C,D,E,F,A",
+        "A,F,E,D,C,B,A",
+        "A, B, C, D, E, F, A",
+        "A, F, E, D, C, B, A",
+        "A B C D E F A",
+        "A F E D C B A"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockf-07",
+       "type": "essay",
+       "q": "HAM-CYCLE = { ⟨G⟩ : G has a Hamiltonian cycle }.\n(a) Show that HAM-CYCLE ∈ NP: state the certificate and a polynomial-time verification algorithm. (영어로)",
+       "explain": "18강 NP 정의: 'polynomial-size certificate + polynomial-time verifier'. 증명 레시피의 첫 칸(① L ∈ NP) 그대로. 찾는 건 어렵지만(NP-complete) 확인은 쉽다는 대비가 핵심. Euler tour 는 '연결 + 모든 차수 짝수' 확인으로 다항 시간에 판정된다(교수 비교).",
+       "src": "기말 모의 1회 · 18강 NP · 작년 후기",
+       "wiki": "NP-complete 증명 레시피",
+       "tags": [
+        "mock",
+        "NP",
+        "Hamiltonian",
+        "proof"
+       ],
+       "answer": "**Certificate**: a sequence of the $n$ vertices $\\langle v_1, \\dots, v_n\\rangle$ (size $O(n\\log n)$ bits, polynomial).\n**Verifier**: check that each vertex of $G$ appears exactly once in the sequence ($O(n)$ with a mark array), that $(v_i, v_{i+1})\\in E$ for $i=1..n-1$, and that $(v_n, v_1)\\in E$ ($O(n)$ edge checks, each $O(1)$ with an adjacency matrix or $O(n)$ with lists → polynomial). Accept iff all checks pass. A YES-instance has such a certificate; a NO-instance has none, so the verifier never accepts.",
+       "introCard": 1
+      },
+      {
+       "id": "umockf-08",
+       "type": "sa",
+       "q": "Hamiltonian cycle vs. Euler tour (an Euler tour uses every **edge** exactly once).\n(1) Whether a connected undirected graph has an Euler tour can be decided in polynomial time (check that all degrees are even). (2) HAM-CYCLE is NP-complete. (3) Running DFS once with a visited array decides whether a general graph has a Hamiltonian path in $O(n+m)$ time. (4) If a DAG has a Hamiltonian path, then its topological order is unique. (5) If we could solve HAM-CYCLE in polynomial time, then every problem in NP could be solved in polynomial time.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 2, 4, 5**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | 18강 교수 비교: Euler tour 는 쉬운 문제(P). |\n| (2) | T | 18강. |\n| (3) | F | DFS 한 번은 도달 가능성만 알려 준다. 해밀턴 경로는 되돌아가며 모든 순서를 시도해야 하고(지수 시간), 다항 시간 알고리즘이 알려져 있지 않다(NP-complete). |\n| (4) | T | 경로의 이웃한 두 정점이 간선으로 묶여 모든 쌍의 순서가 정해진다. |\n| (5) | T | NP-complete 의 정의(모든 NP 문제가 ≤p 로 환원됨) → P = NP. |",
+       "src": "기말 모의 1회 · 18강 · 9강",
+       "wiki": "Euler tour와 Hamiltonian cycle",
+       "tags": [
+        "mock",
+        "circle-all",
+        "NP",
+        "Hamiltonian"
+       ],
+       "answer": "1, 2, 4, 5",
+       "alts": [
+        "1,2,4,5",
+        "1245",
+        "1 2 4 5",
+        "1→2→4→5",
+        "1 → 2 → 4 → 5",
+        "(1)(2)(4)(5)",
+        "(1),(2),(4),(5)",
+        "(1), (2), (4), (5)"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "greedy 판정 기준",
+       "body": "greedy = 매 단계 지금 가장 좋아 보이는 선택을 하고 **번복하지 않는다**. selection sort(최솟값을 골라 자리 확정) · Kruskal · Prim · Dijkstra(sure 확정) · Huffman 은 greedy, insertion sort(앞 원소가 밀림) · Bellman-Ford(DP) 는 아니다.",
+       "src": "14강 · 작년 후기"
+      },
+      {
+       "title": "Hamiltonian path · cycle",
+       "body": "모든 **정점**을 한 번씩 = Hamiltonian(NP-complete), 모든 **간선**을 한 번씩 = Euler(차수만 보면 됨, P). 일반 그래프는 DFS 한 번으로 안 되지만 **DAG** 는 위상 순서를 구하고 이웃한 쌍이 모두 간선인지 보면 $O(n+m)$. HAM-CYCLE ∈ NP: certificate = 정점 순서.",
+       "src": "18강 · 9강 · 작년 후기"
+      }
+     ]
     }
    ],
    "focus": true
