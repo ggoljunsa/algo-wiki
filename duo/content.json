@@ -13744,6 +13744,1104 @@
      ]
     }
    ]
+  },
+  {
+   "id": "umock",
+   "title": "📝 기말 모의고사 1회 (L9–L18)",
+   "desc": "2026 중간 틀 그대로: Circle all(부분점수 없음) · 빈칸 의사코드 · 손 추적 · 증명 · HW 재출제. 듀오 기록 약점(Dijkstra 증명, NP 레시피, Kruskal·Prim, max flow) 가중. 약 100분.",
+   "lessons": [
+    {
+     "id": "umocka",
+     "title": "A. 객관식 — Circle all that apply",
+     "items": [
+      {
+       "id": "umocka-01",
+       "type": "sa",
+       "q": "A graph $G$ with $n$ vertices and $m$ edges is stored as an **adjacency matrix**.\n(1) Checking whether $(u,v)\\in E$ takes $O(1)$ time. (2) BFS from a vertex $s$ runs in $O(n+m)$ time. (3) DFS of the whole graph runs in $O(n^2)$ time. (4) Listing all neighbors of $v$ takes $O(\\deg(v))$ time. (5) The space is $\\Theta(n^2)$ even when $m=O(n)$.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 3, 5**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | 칸 $A[u][v]$ 하나만 본다. |\n| (2) | F | 이웃을 찾으려고 행 전체 $n$칸을 본다 → 정점 $n$개 × $n$칸 = $O(n^2)$. $O(n+m)$ 은 adjacency list 일 때. |\n| (3) | T | 같은 이유로 $O(n^2)$. |\n| (4) | F | matrix 는 행 전체 $O(n)$. $O(\\deg(v))$ 는 list. |\n| (5) | T | $m$ 과 상관없이 $n\\times n$ 칸. |",
+       "src": "기말 모의 1회 · 9강 p.15–20",
+       "wiki": "matrix vs list 비교표",
+       "tags": [
+        "mock",
+        "circle-all",
+        "matrix",
+        "running time"
+       ],
+       "answer": "1, 3, 5",
+       "alts": [
+        "1,3,5",
+        "135",
+        "1 3 5",
+        "1→3→5",
+        "1 → 3 → 5",
+        "(1)(3)(5)",
+        "(1),(3),(5)",
+        "(1), (3), (5)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-02",
+       "type": "sa",
+       "q": "$G$ is a DAG and we run DFS on the whole graph (start time 0, restart from an unvisited vertex when a tree finishes). Consider an arbitrary edge $(u,v)$.\n(1) $u.finish > v.finish$ always holds. (2) $u.start < v.start$ always holds. (3) Sorting the vertices by increasing start time gives a topological order. (4) Sorting the vertices by decreasing finish time gives a topological order. (5) The DFS forest is the same for every order of neighbors.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | topological sort 의 핵심 claim. v 가 u 의 자손이면 parenthesis theorem, 아니면 v 가 u 시작 전에 끝난다(DAG 라 cycle 없음). |\n| (2) | F | 반례: DFS 가 v 를 먼저(별도 tree 로) 방문하면 $v.start < u.start$. start 는 순서를 보장하지 않는다. |\n| (3) | F | 위 반례 그대로. start 오름차순은 함정. |\n| (4) | T | 모든 간선에서 $u.finish > v.finish$ 이므로. |\n| (5) | F | DFS tree 는 이웃 순서·시작점에 따라 달라진다. |",
+       "src": "기말 모의 1회 · 9강 p.58–75",
+       "wiki": "topological sort",
+       "tags": [
+        "mock",
+        "circle-all",
+        "DFS",
+        "topological"
+       ],
+       "answer": "1, 4",
+       "alts": [
+        "1,4",
+        "14",
+        "1 4",
+        "1→4",
+        "1 → 4",
+        "(1)(4)",
+        "(1),(4)",
+        "(1), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-03",
+       "type": "sa",
+       "q": "SCC($G$): run DFS on $G$ to get finish times, build $G^T$, then run DFS on $G^T$ taking start vertices in decreasing order of finish time; each tree is one SCC.\n(1) The SCC graph of any directed graph is a DAG. (2) The vertex with the largest finish time (first DFS) lies in a source SCC of $G$'s SCC graph. (3) Running the second DFS on $G$ (instead of $G^T$) in the same order still outputs the SCCs. (4) $G$ and $G^T$ have exactly the same SCCs. (5) The algorithm runs in $O(n\\cdot m)$ time.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 2, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | 두 SCC 사이에 왕복 경로가 있으면 하나로 합쳐졌어야 한다. |\n| (2) | T | Lemma: SCC $C\\to C'$ 간선이 있으면 $\\max f(C) > \\max f(C')$. 최댓값을 가진 SCC 로 들어오는 간선은 없다 → source. $G^T$ 에서는 sink 가 되어 거기서 시작한 DFS 가 그 SCC 만 돈다. |\n| (3) | F | source SCC 에서 $G$ 위로 DFS 하면 나가는 간선을 따라 다른 SCC 까지 한 tree 로 묶인다. |\n| (4) | T | $u\\rightsquigarrow v$, $v\\rightsquigarrow u$ 경로가 뒤집혀도 둘 다 남는다. |\n| (5) | F | DFS 두 번 + 간선 뒤집기 = $O(n+m)$. 'not n times m, n plus m'. |",
+       "src": "기말 모의 1회 · 10강 p.11–69",
+       "wiki": "SCC 알고리즘",
+       "tags": [
+        "mock",
+        "circle-all",
+        "SCC"
+       ],
+       "answer": "1, 2, 4",
+       "alts": [
+        "1,2,4",
+        "124",
+        "1 2 4",
+        "1→2→4",
+        "1 → 2 → 4",
+        "(1)(2)(4)",
+        "(1),(2),(4)",
+        "(1), (2), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-04",
+       "type": "sa",
+       "q": "Dijkstra's algorithm from source $s$; $d[v]$ is the estimate and $d(s,v)$ the true distance. Unless stated otherwise, all edge weights are non-negative.\n(1) Claim 1 ($d[v]\\ge d(s,v)$ at all times) needs non-negative edge weights. (2) Once $u$ is marked sure, $d[u]$ never changes again. (3) With a red-black tree the running time is $O((n+m)\\log n)$; on a dense graph ($m=\\Theta(n^2)$) this is slower than the array implementation. (4) If one edge is negative but there is no negative cycle, Dijkstra still returns correct distances. (5) Bellman-Ford uses the same update $d[v]\\leftarrow\\min(d[v], d[u]+w(u,v))$ but applies it for all $u$ in every round.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **2, 3, 5**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | F | Claim 1 은 relaxation 만 쓴다(iteration 귀납). 음수 가정은 Claim 2 의 $d(s,z)\\le d(s,u)$ 에서만 필요. |\n| (2) | T | Claim 2 로 그 순간 $d[u]=d(s,u)$. $d$ 는 min 이라 늘지 않고 Claim 1 로 그 아래로도 못 간다. |\n| (3) | T | $O(n^2\\log n)$ vs array $O(n^2)$. dense 에서 가장 느린 구현이 RB tree. |\n| (4) | F | 반례: s→a 2, s→b 5, b→a −4, a→t 3 — a 가 2 로 sure 된 뒤 1 로 바뀌어도 t 는 5 에 남는다(실제 4). |\n| (5) | T | 교수: 'update rule 은 똑같다. That's the only difference.' |",
+       "src": "기말 모의 1회 · 11강 p.40–69",
+       "wiki": "Dijkstra 정확성 증명",
+       "tags": [
+        "mock",
+        "circle-all",
+        "Dijkstra",
+        "proof",
+        "running time"
+       ],
+       "answer": "2, 3, 5",
+       "alts": [
+        "2,3,5",
+        "235",
+        "2 3 5",
+        "2→3→5",
+        "2 → 3 → 5",
+        "(2)(3)(5)",
+        "(2),(3),(5)",
+        "(2), (3), (5)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-05",
+       "type": "sa",
+       "q": "Bellman-Ford* computes rows $d^{(0)}, d^{(1)}, \\dots$ where $d^{(i+1)}[v]=\\min\\big(d^{(i)}[v],\\ \\min_{u}\\{d^{(i)}[u]+w(u,v)\\}\\big)$, starting from $d^{(0)}[s]=0$ and $\\infty$ elsewhere. $G$ has $n$ vertices and $m$ edges.\n(1) $d^{(i)}[v]$ is the cost of a shortest $s\\rightsquigarrow v$ path that uses at most $i$ edges. (2) If $d^{(n-1)} = d^{(n)}$, then $G$ contains no negative cycle anywhere. (3) Bellman-Ford runs in $O(n+m)$ time. (4) Floyd-Warshall computes all-pairs shortest paths in $O(n^3)$ and is a greedy algorithm. (5) Longest simple path has optimal substructure, so a Bellman-Ford-style DP solves it.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | i 에 대한 귀납. 이것이 BF = DP 의 sub-problem 정의. |\n| (2) | F | s 에서 **도달 가능한** negative cycle 만 잡는다. s 에서 못 가는 곳의 negative cycle 은 행을 바꾸지 않는다. |\n| (3) | F | 라운드 $n-1$ 번 × 간선 $m$ 개 = $O(nm)$. |\n| (4) | F | $O(n^3)$ 은 맞지만 DP 다($D^{(k)}$ 표). |\n| (5) | F | longest simple path 의 부분경로는 longest 가 아닐 수 있다 → optimal substructure 가 없다(NP-complete). |",
+       "src": "기말 모의 1회 · 11–12강",
+       "wiki": "Bellman-Ford",
+       "tags": [
+        "mock",
+        "circle-all",
+        "Bellman-Ford",
+        "DP"
+       ],
+       "answer": "1",
+       "alts": [
+        "(1)",
+        "(1)",
+        "(1)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-06",
+       "type": "sa",
+       "q": "Greedy algorithms.\n(1) Activity selection: repeatedly choosing the compatible activity that **finishes first** gives an optimal schedule. (2) Activity selection: repeatedly choosing the **shortest** compatible activity is also always optimal. (3) Huffman: the two least frequent letters can be placed as siblings at the deepest level of some optimal code tree. (4) Unbounded knapsack: always taking the item with the largest value/weight ratio gives an optimal answer. (5) Job scheduling: sort the jobs by $c_i/t_i$ (cost of delay per unit time) in **decreasing** order.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 3, 5**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | '지금까지의 선택과 일치하는 optimal solution 이 있다' 를 귀납으로 보인 그 greedy. |\n| (2) | F | 반례: (0,10),(10,20) 과 그 사이 (9,11). 가장 짧은 (9,11) 을 고르면 1개, 최적은 2개. |\n| (3) | T | Lemma 1 (swap 논증). |\n| (4) | F | greedy 가 실패하는 non-example. 예: W=10, (w,v)=(6,20),(5,14): ratio 로 6 하나 → 20, 최적은 5 두 개 → 28. |\n| (5) | T | 비율이 큰 job 부터. 인접 교환 논증. |",
+       "src": "기말 모의 1회 · 14강",
+       "wiki": "greedy algorithm",
+       "tags": [
+        "mock",
+        "circle-all",
+        "greedy"
+       ],
+       "answer": "1, 3, 5",
+       "alts": [
+        "1,3,5",
+        "135",
+        "1 3 5",
+        "1→3→5",
+        "1 → 3 → 5",
+        "(1)(3)(5)",
+        "(1),(3),(5)",
+        "(1), (3), (5)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-07",
+       "type": "sa",
+       "q": "$G$ is a connected undirected graph with edge weights; $n$ vertices, $m$ edges.\n(1) If $S$ is contained in some MST, the cut $(A, V-A)$ respects $S$, and $(u,v)$ is a light edge crossing the cut, then $S\\cup\\{(u,v)\\}$ is contained in some MST. (2) The heaviest edge of $G$ can never belong to any MST. (3) Prim's algorithm grows a single tree; Kruskal's algorithm grows a forest. (4) Kruskal's algorithm with union-find runs in $O(m\\log n)$ time, dominated by sorting the edges. (5) Prim's key update $k[v]\\leftarrow\\min(k[v], w(u,v))$ is exactly Dijkstra's update $d[v]\\leftarrow\\min(d[v], d[u]+w(u,v))$.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 3, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | MST 보조정리 그대로. 'Remember this well.' |\n| (2) | F | bridge 면 반드시 MST 에 들어간다(예: 두 덩어리를 잇는 유일한 간선). |\n| (3) | T | Prim 은 tree 하나, Kruskal 은 union-find 로 forest 를 합친다. |\n| (4) | T | 정렬 $O(m\\log m)=O(m\\log n)$, find/union 은 거의 상수(inverse Ackermann). |\n| (5) | F | 구조는 같지만 갱신 규칙이 다르다. Prim 은 간선 하나의 weight, Dijkstra 는 s 부터의 누적 거리. |",
+       "src": "기말 모의 1회 · 15강",
+       "wiki": "MST 보조정리",
+       "tags": [
+        "mock",
+        "circle-all",
+        "MST",
+        "Kruskal",
+        "Prim"
+       ],
+       "answer": "1, 3, 4",
+       "alts": [
+        "1,3,4",
+        "134",
+        "1 3 4",
+        "1→3→4",
+        "1 → 3 → 4",
+        "(1)(3)(4)",
+        "(1),(3),(4)",
+        "(1), (3), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-08",
+       "type": "sa",
+       "q": "Karger's algorithm on a connected multigraph with $n$ vertices.\n(1) Karger's algorithm is a Las Vegas algorithm. (2) One run returns a particular minimum cut with probability at least $1/\\binom{n}{2}$. (3) Repeating it $\\binom{n}{2}$ times and keeping the smallest cut succeeds with probability at least $0.99$. (4) It computes a minimum $s$–$t$ cut. (5) If a minimum cut has $k$ edges, then at every stage every supernode has degree at least $k$.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **2, 5**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | F | 항상 빠르지만 틀릴 수 있다 → **Monte Carlo**. Las Vegas 는 randomized QuickSort. |\n| (2) | T | Claim 그대로. |\n| (3) | F | 실패 확률 $\\le (1-1/\\binom n2)^{\\binom n2}\\approx 1/e$ → 성공 약 $0.63$. $0.99$ 는 $\\binom n2\\ln(1/\\delta)$ 번, $\\delta=0.01$. |\n| (4) | F | global minimum cut 이다. s–t cut 은 max flow(Ford-Fulkerson). |\n| (5) | T | degree 가 $k$ 보다 작으면 그 supernode 하나를 떼어 내는 더 작은 cut 이 생긴다 → 간선 $\\ge (\\#supernodes)\\cdot k/2$. |",
+       "src": "기말 모의 1회 · 16강",
+       "wiki": "Karger 성공 확률 증명",
+       "tags": [
+        "mock",
+        "circle-all",
+        "Karger"
+       ],
+       "answer": "2, 5",
+       "alts": [
+        "2,5",
+        "25",
+        "2 5",
+        "2→5",
+        "2 → 5",
+        "(2)(5)",
+        "(2),(5)",
+        "(2), (5)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-09",
+       "type": "sa",
+       "q": "A flow network $G$ with source $s$, sink $t$ and capacities $c$; $G_f$ is the residual graph of flow $f$.\n(1) For any flow $f$ and any $s$–$t$ cut, value($f$) $\\le$ cost(cut). (2) Ford-Fulkerson stops when $t$ is not reachable from $s$ in $G_f$; at that moment $f$ is a maximum flow. (3) The cost of a cut $(S,T)$ also counts the capacities of edges going from $T$ to $S$. (4) If all capacities are integers, there is a maximum flow in which every edge carries an integer amount. (5) Edmonds-Karp chooses the augmenting path with the largest bottleneck capacity.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 2, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | Lemma 1: s 에서 나간 물은 반드시 cut 을 넘는다. |\n| (2) | T | 도달 불가 ⇔ max flow. 그때 s 쪽 도달 집합이 min cut. |\n| (3) | F | 'important thing is there is a direction in the edge' — S→T 방향 간선만 센다. |\n| (4) | T | Ford-Fulkerson 이 매번 정수 bottleneck 을 더하니까(integrality). matching 환원의 근거. |\n| (5) | F | BFS 로 **간선 수가 가장 적은** 경로. 그래서 $O(nm^2)$. |",
+       "src": "기말 모의 1회 · 17강",
+       "wiki": "Ford-Fulkerson",
+       "tags": [
+        "mock",
+        "circle-all",
+        "Ford-Fulkerson",
+        "Edmonds-Karp"
+       ],
+       "answer": "1, 2, 4",
+       "alts": [
+        "1,2,4",
+        "124",
+        "1 2 4",
+        "1→2→4",
+        "1 → 2 → 4",
+        "(1)(2)(4)",
+        "(1),(2),(4)",
+        "(1), (2), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-10",
+       "type": "sa",
+       "q": "P, NP and reductions. $A \\le_p B$ means $A$ reduces to $B$ in polynomial time.\n(1) NP stands for Non-polynomial. (2) To show $B$ is NP-complete it suffices to show $B\\in NP$ and $A\\le_p B$ for one known NP-complete problem $A$. (3) If $B\\in NP$ and $B\\le_p$ 3-CNF-SAT, then $B$ is NP-complete. (4) If $A\\le_p B$ and $B\\in P$, then $A\\in P$. (5) 2-CNF-SAT is NP-complete.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **2, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | F | Non-deterministic Polynomial. 'Not non-polynomial.' (P ⊆ NP) |\n| (2) | T | transitivity: 모든 NP 문제 ≤p A ≤p B. |\n| (3) | F | 방향이 반대. B 를 어려운 문제로 보내면 'B 는 3-CNF-SAT 보다 쉽다' 는 말뿐. |\n| (4) | T | f 다항 + B 다항 = 다항. |\n| (5) | F | 2-CNF-SAT 은 P. 3-CNF-SAT 이 NP-complete. |",
+       "src": "기말 모의 1회 · 18강",
+       "wiki": "NP-complete 증명 레시피",
+       "tags": [
+        "mock",
+        "circle-all",
+        "NPC",
+        "reduction"
+       ],
+       "answer": "2, 4",
+       "alts": [
+        "2,4",
+        "24",
+        "2 4",
+        "2→4",
+        "2 → 4",
+        "(2)(4)",
+        "(2),(4)",
+        "(2), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocka-11",
+       "type": "sa",
+       "q": "P vs NP-complete pairs and SAT.\n(1) Euler tour (every **edge** exactly once) is in P, while Hamiltonian cycle (every **vertex** exactly once) is NP-complete. (2) Shortest simple path (non-negative weights) is in P, while longest simple path (decision version) is NP-complete. (3) If any single NP-complete problem has a polynomial-time algorithm, then P = NP. (4) A clause with 5 literals can be replaced by 3 clauses of 3 literals using 2 new variables, preserving satisfiability. (5) A 2-literal clause $(x\\lor y)$ can be made a 3-literal clause by adding a fresh variable: $(x\\lor y\\lor z)$.\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "정답 **1, 2, 3, 4**\n| 선지 | 판정 | 근거 |\n|---|---|---|\n| (1) | T | 한 단어 차이 쌍. |\n| (2) | T | 한 단어 차이 쌍. |\n| (3) | T | 모든 NP 문제가 그 문제로 reduce 되니까. |\n| (4) | T | literal $k$ 개 → clause $k-2$, 새 변수 $k-3$: $k=5$ → 3, 2. |\n| (5) | F | z 를 true 로 두면 원래 거짓이던 식이 참이 된다. literal 을 **복제**한다: $(x\\lor y\\lor y)$. |",
+       "src": "기말 모의 1회 · 18강",
+       "wiki": "SAT와 3-CNF-SAT",
+       "tags": [
+        "mock",
+        "circle-all",
+        "NPC",
+        "CNF"
+       ],
+       "answer": "1, 2, 3, 4",
+       "alts": [
+        "1,2,3,4",
+        "1234",
+        "1 2 3 4",
+        "1→2→3→4",
+        "1 → 2 → 3 → 4",
+        "(1)(2)(3)(4)",
+        "(1),(2),(3),(4)",
+        "(1), (2), (3), (4)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      }
+     ],
+     "intro": [
+      {
+       "title": "Circle all 은 선지마다 따로",
+       "body": "2026 중간 1번은 'Circle all that apply', **부분점수 없음** — 맞는 선지를 다 골라도 틀린 선지 하나를 더 고르면 0점이었다(1e·1f·1j 에서 12점). 선지 5개 각각에 T/F 와 **한 줄 근거(거짓이면 반례)** 를 붙이고, 확신 없는 선지는 고르지 않는다.",
+       "src": "2026 중간 오답분석 §2 B"
+      },
+      {
+       "title": "자주 나오는 함정 문장",
+       "body": "matrix 위 BFS/DFS 는 $O(n^2)$(list 일 때만 $O(n+m)$) · start 오름차순은 topological order 가 아니다 · Claim 1 은 음수 가정이 필요 없다 · Prim 갱신 $\\min(k[v], w(u,v))$ ≠ Dijkstra 갱신 · Karger 는 Monte Carlo, global min cut · cut cost 는 S→T 방향만 · $B\\le_p$ 3-CNF-SAT 은 아무것도 증명하지 않는다.",
+       "src": "기말 범위 9–18강"
+      }
+     ]
+    },
+    {
+     "id": "umockb",
+     "title": "B. 빈칸 의사코드 설계",
+     "items": [
+      {
+       "id": "umockb-01",
+       "type": "sa",
+       "q": "We want to decide whether an undirected graph $G=(V,E)$ is **bipartite** (its vertices can be colored with colors 0 and 1 so that no edge joins two vertices of the same color). $G$ may be disconnected. Complete the BFS-based algorithm below.\n`isBipartite(G):          // G undirected, adjacency list`\n`    for v in V: color[v] = NONE`\n`    for s in V:`\n`        if color[s] == NONE:`\n`            color[s] = 0`\n`            Q = queue containing only s`\n`            while Q is not empty:`\n`                u = Q.dequeue()`\n`                for v in u.neighbors:`\n`                    if color[v] == NONE:`\n`                        color[v] = ______(1)______`\n`                        Q.enqueue(v)`\n`                    else if ______(2)______:`\n`                        return False`\n`    return True`\n(a) Fill in blank (1). (코드 한 줄, 예: x + 1)",
+       "explain": "u 와 v 는 간선으로 이어져 있으니 v 는 u 의 **반대 색**이다. 색이 0/1 이라 `1 - color[u]`. BFS layer 로 보면 v 는 u 의 다음 layer 라 짝·홀이 번갈아 든다.\n흔한 오답: `1`(항상 1 로 칠하면 layer 2 가 layer 1 과 같은 색), `color[u]`(같은 색 → 바로 충돌).",
+       "src": "기말 모의 1회 · 9강 p.96–113 · HW3 P1",
+       "wiki": "bipartite graph",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "bipartite"
+       ],
+       "answer": "1 - color[u]",
+       "alts": [
+        "1-color[u]",
+        "(color[u] + 1) % 2",
+        "(color[u]+1)%2",
+        "(color[u] + 1) mod 2",
+        "color[u] ^ 1",
+        "1 − color[u]",
+        "not color[u]"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-02",
+       "type": "sa",
+       "q": "We want to decide whether an undirected graph $G=(V,E)$ is **bipartite** (its vertices can be colored with colors 0 and 1 so that no edge joins two vertices of the same color). $G$ may be disconnected. Complete the BFS-based algorithm below.\n`isBipartite(G):          // G undirected, adjacency list`\n`    for v in V: color[v] = NONE`\n`    for s in V:`\n`        if color[s] == NONE:`\n`            color[s] = 0`\n`            Q = queue containing only s`\n`            while Q is not empty:`\n`                u = Q.dequeue()`\n`                for v in u.neighbors:`\n`                    if color[v] == NONE:`\n`                        color[v] = ______(1)______`\n`                        Q.enqueue(v)`\n`                    else if ______(2)______:`\n`                        return False`\n`    return True`\n(b) Fill in blank (2), the condition that proves $G$ is **not** bipartite. (조건식)",
+       "explain": "v 가 이미 칠해져 있는데 u 와 **같은 색**이면 그 간선 하나로 2-coloring 이 깨진다. BFS 에서 이런 간선은 같은 layer 안 간선이고, 두 정점에서 LCA 까지 올라가는 길과 합치면 **odd cycle** 이 된다 → 어떤 coloring 도 불가능.\n`color[v] != color[u]` 를 쓰면 정상 간선(부모–자식)마다 False 를 돌려준다. 바깥 `for s in V` 루프는 끊긴 그래프의 component 마다 BFS 를 다시 시작하는 장치다(두 번째 component 에만 삼각형이 있는 경우도 잡는다).",
+       "src": "기말 모의 1회 · 9강 p.96–113",
+       "wiki": "bipartite graph",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "bipartite"
+       ],
+       "answer": "color[v] == color[u]",
+       "alts": [
+        "color[u] == color[v]",
+        "color[u] = color[v]",
+        "color[v] = color[u]",
+        "color[v]==color[u]"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-03",
+       "type": "sa",
+       "q": "We want to decide whether an undirected graph $G=(V,E)$ is **bipartite** (its vertices can be colored with colors 0 and 1 so that no edge joins two vertices of the same color). $G$ may be disconnected. Complete the BFS-based algorithm below.\n`isBipartite(G):          // G undirected, adjacency list`\n`    for v in V: color[v] = NONE`\n`    for s in V:`\n`        if color[s] == NONE:`\n`            color[s] = 0`\n`            Q = queue containing only s`\n`            while Q is not empty:`\n`                u = Q.dequeue()`\n`                for v in u.neighbors:`\n`                    if color[v] == NONE:`\n`                        color[v] = ______(1)______`\n`                        Q.enqueue(v)`\n`                    else if ______(2)______:`\n`                        return False`\n`    return True`\n(c) Running time with $n=|V|$, $m=|E|$: fill in the template — each vertex is enqueued ① times, each edge is scanned ② times, so the total is $O(③)$. (①, ②, ③ 을 쉼표로)",
+       "explain": "정점은 NONE 에서 색이 정해질 때 딱 한 번 enqueue 된다(다시 NONE 이 되지 않으니까). 무향 간선 $\\{u,v\\}$ 는 u 의 리스트와 v 의 리스트에 한 번씩 → 두 번 scan. 바깥 루프의 $n$ 번 검사까지 합쳐 $O(n+m)$.\n중간고사 8b·9b 처럼 '설계를 못 풀어도 이 칸은 쓴다'. 'n 번 BFS × O(m) = O(nm)' 이 아니다(색이 칠해진 s 에서는 BFS 를 다시 시작하지 않는다).",
+       "src": "기말 모의 1회 · 9강 p.20, 86",
+       "wiki": "O(n+m)",
+       "tags": [
+        "mock",
+        "running time",
+        "bipartite"
+       ],
+       "answer": "1, 2, n+m",
+       "alts": [
+        "1,2,n+m",
+        "1, 2, O(n+m)",
+        "1,2,O(n+m)",
+        "1, 2, m+n",
+        "1,2,m+n",
+        "1,2,O(m+n)",
+        "once, twice, n+m",
+        "once,twice,O(n+m)"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockb-04",
+       "type": "sa",
+       "q": "A city has $n$ neighborhoods and $m$ undirected roads with positive maintenance costs. Exactly $K$ neighborhoods $c_1,\\dots,c_K$ have an emergency office. We keep some roads open so that the city splits into exactly $K$ districts (connected components of open roads), **each district containing exactly one office**. Minimize the total cost of the open roads, or return $-1$ if impossible.\nIdea: treat all offices as one super node and run Kruskal's algorithm with union-find (makeSet, find, union).\n`districtPlan(V, E, offices c_1, ..., c_K):     // n = |V|`\n`    sort E by weight in non-decreasing order`\n`    for v in V: makeSet(v)`\n`    for i = 2, ..., K:`\n`        ______(1)______`\n`    total = 0;  cnt = 0`\n`    for (u, v, w) in E (in sorted order):`\n`        if ______(2)______:`\n`            union(u, v)`\n`            total = total + w;  cnt = cnt + 1`\n`    if ______(3)______: return -1`\n`    return total`\n(a) Fill in blank (1). (코드 한 줄)",
+       "explain": "office 들을 처음부터 **한 집합(super node)** 으로 묶어 둔다. 그러면 Kruskal 이 두 office 를 잇는 길을 만드는 간선은 find 가 같아서 자동으로 거절된다 → 한 district 에 office 가 둘 들어가지 않는다. 이 그래프(office 를 한 점으로 합친 그래프)의 MST 가 정확히 원하는 forest 다.\nHW4 Problem 3 예제(8 동네, office 1·8): (1,8,1) 은 이 줄 때문에 거절되고 답 9 가 나온다.",
+       "src": "기말 모의 1회 · 15강 Kruskal · HW4 P3",
+       "wiki": "union-find",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "Kruskal",
+        "union-find"
+       ],
+       "answer": "union(c_1, c_i)",
+       "alts": [
+        "union(c1, ci)",
+        "union(c1,ci)",
+        "union(c_i, c_1)",
+        "union(ci, c1)",
+        "union(c[1], c[i])",
+        "union(c[i], c[1])",
+        "union(c_1,c_i)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-05",
+       "type": "sa",
+       "q": "A city has $n$ neighborhoods and $m$ undirected roads with positive maintenance costs. Exactly $K$ neighborhoods $c_1,\\dots,c_K$ have an emergency office. We keep some roads open so that the city splits into exactly $K$ districts (connected components of open roads), **each district containing exactly one office**. Minimize the total cost of the open roads, or return $-1$ if impossible.\nIdea: treat all offices as one super node and run Kruskal's algorithm with union-find (makeSet, find, union).\n`districtPlan(V, E, offices c_1, ..., c_K):     // n = |V|`\n`    sort E by weight in non-decreasing order`\n`    for v in V: makeSet(v)`\n`    for i = 2, ..., K:`\n`        ______(1)______`\n`    total = 0;  cnt = 0`\n`    for (u, v, w) in E (in sorted order):`\n`        if ______(2)______:`\n`            union(u, v)`\n`            total = total + w;  cnt = cnt + 1`\n`    if ______(3)______: return -1`\n`    return total`\n(b) Fill in blank (2). (조건식)",
+       "explain": "Kruskal 그대로: 두 끝점이 **다른 tree** 에 있을 때만 간선을 넣는다(같은 tree 면 cycle). office super node 와 합쳐져 있으니 '이미 office 에 붙은 두 덩어리' 를 잇는 간선도 여기서 걸러진다.\n`find(u) == find(v)` 로 쓰면 cycle 을 만드는 간선만 넣게 되어 정반대.",
+       "src": "기말 모의 1회 · 15강 Kruskal",
+       "wiki": "union-find",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "Kruskal",
+        "union-find"
+       ],
+       "answer": "find(u) != find(v)",
+       "alts": [
+        "find(u) ≠ find(v)",
+        "find(v) != find(u)",
+        "find(u)!=find(v)",
+        "not find(u) == find(v)",
+        "find(v) ≠ find(u)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-06",
+       "type": "sa",
+       "q": "A city has $n$ neighborhoods and $m$ undirected roads with positive maintenance costs. Exactly $K$ neighborhoods $c_1,\\dots,c_K$ have an emergency office. We keep some roads open so that the city splits into exactly $K$ districts (connected components of open roads), **each district containing exactly one office**. Minimize the total cost of the open roads, or return $-1$ if impossible.\nIdea: treat all offices as one super node and run Kruskal's algorithm with union-find (makeSet, find, union).\n`districtPlan(V, E, offices c_1, ..., c_K):     // n = |V|`\n`    sort E by weight in non-decreasing order`\n`    for v in V: makeSet(v)`\n`    for i = 2, ..., K:`\n`        ______(1)______`\n`    total = 0;  cnt = 0`\n`    for (u, v, w) in E (in sorted order):`\n`        if ______(2)______:`\n`            union(u, v)`\n`            total = total + w;  cnt = cnt + 1`\n`    if ______(3)______: return -1`\n`    return total`\n(c) Fill in blank (3), the condition for 'no valid division exists'. (조건식, cnt·n·K 사용)",
+       "explain": "office 를 묶은 뒤 집합은 $n-(K-1)=n-K+1$ 개. 간선 하나를 넣을 때마다 집합이 하나 준다. 전부 한 집합(= 모든 동네가 어떤 office 에 연결)이 되려면 정확히 $n-K$ 개를 넣어야 한다. 그보다 적으면 office 에 닿지 못하는 동네가 남아 → $-1$.\n검산: HW4 예제 $n=8, K=2$ → 6 개 간선 (2,3),(5,6),(6,7),(1,2),(3,4),(7,8), 비용 9.",
+       "src": "기말 모의 1회 · HW4 P3",
+       "wiki": "union-find",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "union-find"
+       ],
+       "answer": "cnt != n - K",
+       "alts": [
+        "cnt < n - K",
+        "cnt ≠ n − K",
+        "cnt != n-K",
+        "cnt<n-K",
+        "cnt < n−K",
+        "cnt ≠ n - K",
+        "n - K != cnt",
+        "n - K > cnt",
+        "cnt + K != n",
+        "cnt + K < n"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-07",
+       "type": "sa",
+       "q": "Prim's algorithm with keys $k[\\cdot]$ and parents $p[\\cdot]$ on a connected undirected weighted graph.\n`Prim(G, s):`\n`    for v in V: k[v] = ∞;  p[v] = NIL`\n`    k[s] = 0`\n`    while there are unreached vertices:`\n`        u = the unreached vertex with the smallest k[u]`\n`        for v in u.neighbors:`\n`            if v is unreached and ______(1)______:`\n`                k[v] = weight(u, v);  p[v] = u`\n`        mark u as reached`\n`        if p[u] != NIL: add (p[u], u) to MST`\n`    return MST`\n(a) Fill in blank (1). (조건식)",
+       "explain": "$k[v]$ = 지금까지 reached 집합에서 v 로 건너오는 **가장 가벼운 간선 하나**의 weight. 새로 reached 된 u 에서 오는 간선이 더 가벼우면 갱신한다. 이 갱신 덕분에 '가장 작은 k 를 가진 정점 활성화' 가 곧 'cut 을 건너는 light edge 추가' 가 되고, MST 보조정리로 safe 하다.\n`k[u] + weight(u,v) < k[v]` 처럼 누적하면 Dijkstra 가 된다.",
+       "src": "기말 모의 1회 · 15강 Prim",
+       "wiki": "k(v)와 p(v) (Prim)",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "Prim"
+       ],
+       "answer": "weight(u, v) < k[v]",
+       "alts": [
+        "weight(u, v) < k[v]",
+        "k[v] > weight(u, v)",
+        "weight(u, v) <= k[v]",
+        "k[v] >= weight(u, v)",
+        "weight(u,v) < k[v]",
+        "k[v] > weight(u,v)",
+        "weight(u,v) <= k[v]",
+        "k[v] >= weight(u,v)",
+        "w(u, v) < k[v]",
+        "k[v] > w(u, v)",
+        "w(u, v) <= k[v]",
+        "k[v] >= w(u, v)",
+        "w(u,v) < k[v]",
+        "k[v] > w(u,v)",
+        "w(u,v) <= k[v]",
+        "k[v] >= w(u,v)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-08",
+       "type": "sa",
+       "q": "Dijkstra's algorithm written in the same shape as Prim's algorithm (weights are non-negative).\n`Dijkstra(G, s):`\n`    for v in V: d[v] = ∞;  p[v] = NIL`\n`    d[s] = 0`\n`    while there are not-sure vertices:`\n`        u = the not-sure vertex with the smallest d[u]`\n`        for v in u.neighbors:`\n`            if v is not sure and ______(1)______:`\n`                d[v] = d[u] + weight(u, v);  p[v] = u`\n`        mark u as sure`\n`    return d`\n(a) Fill in blank (1). (조건식)",
+       "explain": "Prim 과 뼈대가 같고 **비교 식만** 다르다: Dijkstra 는 s 에서 u 까지의 거리 $d[u]$ 에 간선을 **더한** 값과 비교한다(relaxation). Prim 은 간선 weight 하나만 본다. 교수: 'Prim 과 Dijkstra 는 구조가 같고 갱신 규칙만 다르다.'\n`weight(u,v) < d[v]` 로 쓰면 Prim 이 되어 거리가 아니라 MST 를 만든다.",
+       "src": "기말 모의 1회 · 11강 · 15강 Dijkstra vs Prim",
+       "wiki": "Dijkstra vs Prim",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "Dijkstra",
+        "Prim"
+       ],
+       "answer": "d[u] + weight(u, v) < d[v]",
+       "alts": [
+        "d[u] + weight(u, v) < d[v]",
+        "d[v] > d[u] + weight(u, v)",
+        "d[u] + weight(u, v) <= d[v]",
+        "d[v] >= d[u] + weight(u, v)",
+        "weight(u, v) + d[u] < d[v]",
+        "d[v] > weight(u, v) + d[u]",
+        "weight(u, v) + d[u] <= d[v]",
+        "d[v] >= weight(u, v) + d[u]",
+        "d[u] + weight(u,v) < d[v]",
+        "d[v] > d[u] + weight(u,v)",
+        "d[u] + weight(u,v) <= d[v]",
+        "d[v] >= d[u] + weight(u,v)",
+        "weight(u,v) + d[u] < d[v]",
+        "d[v] > weight(u,v) + d[u]",
+        "weight(u,v) + d[u] <= d[v]",
+        "d[v] >= weight(u,v) + d[u]",
+        "d[u] + w(u, v) < d[v]",
+        "d[v] > d[u] + w(u, v)",
+        "d[u] + w(u, v) <= d[v]",
+        "d[v] >= d[u] + w(u, v)",
+        "w(u, v) + d[u] < d[v]",
+        "d[v] > w(u, v) + d[u]",
+        "w(u, v) + d[u] <= d[v]",
+        "d[v] >= w(u, v) + d[u]",
+        "d[u] + w(u,v) < d[v]",
+        "d[v] > d[u] + w(u,v)",
+        "d[u] + w(u,v) <= d[v]",
+        "d[v] >= d[u] + w(u,v)",
+        "w(u,v) + d[u] < d[v]",
+        "d[v] > w(u,v) + d[u]",
+        "w(u,v) + d[u] <= d[v]",
+        "d[v] >= w(u,v) + d[u]"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-09",
+       "type": "sa",
+       "q": "Ford-Fulkerson pushes flow along an augmenting path $P$ in the residual graph $G_f$. A path edge $(u,v)$ of $G_f$ is either a forward edge ($(u,v)\\in E$) or a backward edge ($(v,u)\\in E$, meaning we cancel flow that was sent from $v$ to $u$).\n`increaseFlow(path P in G_f, flow f):`\n`    x = min weight on any edge in P`\n`    for (u, v) in P:`\n`        if (u, v) in E:  f'(u, v) ← f(u, v) + x`\n`        if (v, u) in E:  f'(v, u) ← ______(1)______`\n`    return f'`\n(a) Fill in blank (1). (식)",
+       "explain": "backward edge 를 따라 x 를 보낸다는 것은 원래 간선 $(v,u)$ 에 흐르던 flow 를 x 만큼 **되돌린다**는 뜻이다. 그래서 $f'(v,u)=f(v,u)-x$. x 는 경로의 최소 residual capacity 라, backward 의 residual capacity $f(v,u)$ 이하 → 음수가 되지 않는다.\n`f(v,u) + x` 는 반대 방향으로 더 흘려 보내는 실수다.",
+       "src": "기말 모의 1회 · 17강 p.27–41",
+       "wiki": "augmenting path",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "Ford-Fulkerson"
+       ],
+       "answer": "f(v, u) - x",
+       "alts": [
+        "f(v,u) - x",
+        "f(v,u)-x",
+        "f(v, u) − x",
+        "f(v,u)−x",
+        "-x + f(v, u)"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockb-10",
+       "type": "sa",
+       "q": "0/1 knapsack: $n$ items, item $j$ has weight $w_j$ and value $v_j$, each item can be used **at most once**, capacity $W$. $K[x,j]$ = best value with capacity $x$ using only items $1..j$.\n`Zero-One-Knapsack(W, n, w, v):`\n`    K[x, 0] = 0 for all x = 0..W;   K[0, j] = 0 for all j = 0..n`\n`    for x = 1..W:`\n`        for j = 1..n:`\n`            K[x, j] = K[x, j-1]                  // Case 1: item j not used`\n`            if w_j <= x:`\n`                K[x, j] = max{ K[x, j], ______(1)______ }   // Case 2: item j used`\n`    return K[W, n]`\n(a) Fill in blank (1). (식, 예: K[x-1, j] + 1)",
+       "explain": "item j 를 쓰면 용량 $w_j$ 를 쓰고 가치 $v_j$ 를 얻는다. 남은 용량 $x-w_j$ 는 **item 1..j−1 만**으로 채워야 한다(j 는 한 번만). 그래서 $K[x-w_j,\\,j-1]+v_j$.\n`K[x-w_j, j] + v_j` 로 쓰면 item j 를 또 쓸 수 있어 unbounded knapsack 이 된다(예: W=4, item 하나 (w,v)=(2,3) → 6 이 나오지만 정답 3). 수행 시간 $O(nW)$.",
+       "src": "기말 모의 1회 · 13강 0/1 knapsack",
+       "wiki": "0/1 knapsack",
+       "tags": [
+        "mock",
+        "pseudocode",
+        "DP",
+        "knapsack"
+       ],
+       "answer": "K[x - w_j, j-1] + v_j",
+       "alts": [
+        "K[x-w_j, j-1] + v_j",
+        "K[x-w_j,j-1]+v_j",
+        "K[x - wj, j - 1] + vj",
+        "K[x-wj,j-1]+vj",
+        "v_j + K[x - w_j, j-1]",
+        "vj + K[x-wj, j-1]",
+        "K[x-w_j][j-1] + v_j",
+        "K[x-wj][j-1]+vj",
+        "K[x − w_j, j − 1] + v_j"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      }
+     ],
+     "intro": [
+      {
+       "title": "빈칸은 '이 줄이 지키는 불변식' 으로",
+       "body": "빈칸을 느낌으로 채우지 말고 그 줄이 지키는 성질을 먼저 한 줄로 쓴다: 색은 이웃과 **반대**, Kruskal 은 **다른 tree** 일 때만, Prim 의 $k[v]$ 는 **간선 하나**의 weight, Dijkstra 는 **누적** 거리, backward edge 는 flow 를 **되돌린다**, 0/1 knapsack 은 item 을 **한 번**만($j-1$).",
+       "src": "2026 중간 8·9번 유형"
+      },
+      {
+       "title": "분석 칸은 무조건 쓴다",
+       "body": "중간 8b·8c·9b·9c 는 설계를 못 풀어도 받는 8점이었다. 그래프 알고리즘은 'Each vertex is processed __ times, each edge is scanned __ times → $O(\\_\\_)$' 틀로 쓴다. BFS/DFS 는 정점 1번, 무향 간선 2번 → $O(n+m)$ (n 번 × $O(m)$ 아님).",
+       "src": "2026 중간 오답분석 §2 E"
+      }
+     ]
+    },
+    {
+     "id": "umockc",
+     "title": "C. 손으로 돌리기 · 그림 판정",
+     "items": [
+      {
+       "id": "umockc-01",
+       "type": "sa",
+       "q": "Directed graph, edge weights: s→a 5, s→b 1, b→a 2, b→c 7, a→c 3, a→d 8, c→d 1, c→e 6, d→e 2, b→e 12. Source s. Ties are broken alphabetically.\nRun Dijkstra's algorithm (pick the not-sure vertex with the smallest $d[\\cdot]$, update its neighbors, mark it sure).\n(a) In what order are the vertices marked sure? (정점을 쉼표로)",
+       "explain": "| 차례 | sure 로 표시 | 그 직후 d[a] | d[b] | d[c] | d[d] | d[e] |\n|---|---|---|---|---|---|---|\n| 1 | s | 5 | 1 | ∞ | ∞ | ∞ |\n| 2 | b | 3 | 1 | 8 | ∞ | 13 |\n| 3 | a | 3 | 1 | 6 | 11 | 13 |\n| 4 | c | 3 | 1 | 6 | 7 | 12 |\n| 5 | d | 3 | 1 | 6 | 7 | 9 |\n| 6 | e | 3 | 1 | 6 | 7 | 9 |\na 는 s→a 5 로 먼저 5 가 되지만 b(1) 가 sure 되면서 1+2 = 3 으로 내려가 b 다음에 뽑힌다. 최종 $d$ = s 0, b 1, a 3, c 6, d 7, e 9.",
+       "src": "기말 모의 1회 · 11강 Dijkstra",
+       "wiki": "Dijkstra",
+       "tags": [
+        "mock",
+        "trace",
+        "Dijkstra"
+       ],
+       "answer": "s, b, a, c, d, e",
+       "alts": [
+        "s,b,a,c,d,e",
+        "sbacde",
+        "s b a c d e",
+        "s→b→a→c→d→e",
+        "s → b → a → c → d → e"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockc-02",
+       "type": "sa",
+       "q": "Directed graph, edge weights: s→a 5, s→b 1, b→a 2, b→c 7, a→c 3, a→d 8, c→d 1, c→e 6, d→e 2, b→e 12. Source s. Ties are broken alphabetically.\nRun Dijkstra's algorithm.\n(a) Right after the **third** vertex is marked sure, what are $d[c]$, $d[d]$, $d[e]$? (쉼표로, 무한대는 inf)",
+       "explain": "sure 순서 s, b, a. b 가 sure 될 때 c = 1+7 = 8, e = 1+12 = 13. a(3) 가 sure 될 때 c = min(8, 3+3) = **6**, d = 3+8 = **11**. e 는 아직 **13**.\n이 시점의 d[d] = 11, d[e] = 13 은 아직 진짜 거리가 아니다(최종 7, 9). not-sure 정점의 d 는 over-estimate 일 뿐이고(Claim 1), sure 가 되는 순간에만 정확하다(Claim 2).",
+       "src": "기말 모의 1회 · 11강 Dijkstra",
+       "wiki": "d 값과 sure·not-sure",
+       "tags": [
+        "mock",
+        "trace",
+        "Dijkstra"
+       ],
+       "answer": "6, 11, 13",
+       "alts": [
+        "6,11,13",
+        "61113",
+        "6 11 13",
+        "6→11→13",
+        "6 → 11 → 13"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockc-03",
+       "type": "sa",
+       "q": "Directed graph, edge weights: s→a 2, s→b 5, b→a −4, a→t 3. Source s; ties are broken alphabetically. Run Dijkstra's algorithm exactly as written (pick the not-sure vertex with the smallest $d$, update all its out-neighbors, mark it sure).\n(a) What value of $d[t]$ does it output, and what is the true distance $d(s,t)$? (두 수를 쉼표로)",
+       "explain": "| 차례 | sure | d[a] | d[b] | d[t] |\n|---|---|---|---|---|\n| 1 | s | 2 | 5 | ∞ |\n| 2 | a | 2 | 5 | 5 |\n| 3 | b | 1 | 5 | 5 |\n| 4 | t | 1 | 5 | 5 |\nb 가 sure 될 때 d[a] 는 1 로 내려가지만 a 는 이미 sure 라 다시 뽑히지 않고, t 는 a 를 통해 갱신될 기회가 없다 → 출력 5. 실제 최단경로는 s→b→a→t = 5 − 4 + 3 = **4**.\n깨지는 곳: Claim 2 의 $d(s,z)\\le d(s,u)$ (경로를 더 가면 cost 가 줄지 않는다) — 음수 간선이 있으면 성립하지 않는다. 이럴 땐 Bellman-Ford.",
+       "src": "기말 모의 1회 · 11강 p.62",
+       "wiki": "음수 간선 가중치",
+       "tags": [
+        "mock",
+        "trace",
+        "Dijkstra",
+        "trap"
+       ],
+       "answer": "5, 4",
+       "alts": [
+        "5,4",
+        "5 4"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockc-04",
+       "type": "sa",
+       "q": "Undirected weighted graph: A–B 4, A–C 2, B–C 5, B–D 3, C–D 6, C–E 8, D–E 7, D–F 9, E–F 1, B–F 10 (all weights distinct).\nRun Kruskal's algorithm with union-find.\n(a) List the edges added to the MST, in the order they are added. (간선은 알파벳 순 끝점, 예: A-B. 쉼표로)",
+       "explain": "weight 순: E–F 1 ✓, A–C 2 ✓, B–D 3 ✓, A–B 4 ✓ ({A,C} 와 {B,D} 합침), B–C 5 ✗(find(B) = find(C)), C–D 6 ✗, D–E 7 ✓ → 간선 $n-1=5$ 개, MST weight **17**. 이후 C–E 8, D–F 9, B–F 10 은 모두 거절.",
+       "src": "기말 모의 1회 · 15강 Kruskal",
+       "wiki": "Kruskal's algorithm",
+       "tags": [
+        "mock",
+        "trace",
+        "Kruskal"
+       ],
+       "answer": "E-F, A-C, B-D, A-B, D-E",
+       "alts": [
+        "E-F,A-C,B-D,A-B,D-E",
+        "E-FA-CB-DA-BD-E",
+        "E-F A-C B-D A-B D-E",
+        "E-F→A-C→B-D→A-B→D-E",
+        "E-F → A-C → B-D → A-B → D-E",
+        "E–F, A–C, B–D, A–B, D–E",
+        "E–F,A–C,B–D,A–B,D–E",
+        "E–FA–CB–DA–BD–E",
+        "E–F A–C B–D A–B D–E",
+        "E–F→A–C→B–D→A–B→D–E",
+        "E–F → A–C → B–D → A–B → D–E"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockc-05",
+       "type": "sa",
+       "q": "Undirected weighted graph: A–B 4, A–C 2, B–C 5, B–D 3, C–D 6, C–E 8, D–E 7, D–F 9, E–F 1, B–F 10 (all weights distinct).\nRun Kruskal's algorithm with union-find.\n(a) Which edges are **rejected** (because find(u) = find(v)) before the MST has all of its edges? (알파벳 순 끝점, 쉼표로)",
+       "explain": "| 간선 | find 결과 | 처리 후 집합 |\n|---|---|---|\n| E–F 1 | 다름 | {E,F} |\n| A–C 2 | 다름 | {A,C} |\n| B–D 3 | 다름 | {B,D} |\n| A–B 4 | 다름 | {A,B,C,D} |\n| B–C 5 | **같음** → 거절 | |\n| C–D 6 | **같음** → 거절 | |\n| D–E 7 | 다름 | {A,…,F} 완성 |\nA–B 를 넣는 순간 {A,C} 와 {B,D} 가 한 tree 가 되므로 B–C, C–D 는 cycle 을 만든다. weight 가 작아도 거절될 수 있다는 점이 Kruskal 손 추적의 함정.",
+       "src": "기말 모의 1회 · 15강 union-find",
+       "wiki": "union-find",
+       "tags": [
+        "mock",
+        "trace",
+        "Kruskal",
+        "union-find"
+       ],
+       "answer": "B-C, C-D",
+       "alts": [
+        "B-C,C-D",
+        "B-CC-D",
+        "B-C C-D",
+        "B-C→C-D",
+        "B-C → C-D",
+        "B–C, C–D",
+        "B–C,C–D"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockc-06",
+       "type": "sa",
+       "q": "Undirected weighted graph: A–B 4, A–C 2, B–C 5, B–D 3, C–D 6, C–E 8, D–E 7, D–F 9, E–F 1, B–F 10 (all weights distinct).\nRun Prim's algorithm from A (activate the unreached vertex with the smallest key; ties alphabetically).\n(a) In what order are the vertices reached? (쉼표로)",
+       "explain": "| 활성화 | 갱신 후 k[B] | k[C] | k[D] | k[E] | k[F] |\n|---|---|---|---|---|---|\n| A | 4 | 2 | ∞ | ∞ | ∞ |\n| C | 4 | 2 | 6 | 8 | ∞ |\n| B | 4 | 2 | 3 | 8 | 10 |\n| D | 4 | 2 | 3 | 7 | 9 |\n| E | 4 | 2 | 3 | 7 | 1 |\n| F | 4 | 2 | 3 | 7 | 1 |\nk[F] 는 10 → 9 → 1 로 내려간다. Kruskal 은 E–F 를 **맨 먼저** 넣지만 Prim 은 tree 하나를 키우므로 F 가 **맨 마지막**. 결과 MST 는 같다(weight 17, weight 가 모두 달라 MST 유일).",
+       "src": "기말 모의 1회 · 15강 Prim",
+       "wiki": "Prim's algorithm",
+       "tags": [
+        "mock",
+        "trace",
+        "Prim"
+       ],
+       "answer": "A, C, B, D, E, F",
+       "alts": [
+        "A,C,B,D,E,F",
+        "ACBDEF",
+        "A C B D E F",
+        "A→C→B→D→E→F",
+        "A → C → B → D → E → F"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umockc-07",
+       "type": "num",
+       "q": "Flow network (capacities): s→a 10, s→b 6, a→b 4, a→c 5, a→d 2, b→d 8, c→t 9, d→c 3, d→t 4.\n(a) What is the value of a maximum $s$–$t$ flow? (정수)",
+       "explain": "Edmonds-Karp(BFS, 이웃 알파벳 순) 경로: s→a→c→t (+5); s→a→d→t (+2); s→b→d→t (+2); s→b→d→c→t (+3) → 합 **12**.\n검증: cut S = {s,a,b,d} 의 S→T 간선 a→c 5 + d→c 3 + d→t 4 = 12. flow = cut 이므로 둘 다 최적(max-flow min-cut).",
+       "src": "기말 모의 1회 · 17강",
+       "wiki": "max-flow min-cut theorem",
+       "tags": [
+        "mock",
+        "trace",
+        "Ford-Fulkerson"
+       ],
+       "answer": 12,
+       "tol": 0,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockc-08",
+       "type": "sa",
+       "q": "Flow network (capacities): s→a 10, s→b 6, a→b 4, a→c 5, a→d 2, b→d 8, c→t 9, d→c 3, d→t 4.\nAfter Ford-Fulkerson finishes, let $S$ be the set of vertices reachable from $s$ in the residual graph $G_f$.\n(a) List $S$. (s 부터, 나머지는 알파벳 순, 쉼표로)",
+       "explain": "최종 flow (flow/capacity): s→a 7/10, s→b 5/6, a→b 0/4, a→c 5/5, a→d 2/2, b→d 5/8, c→t 8/9, d→c 3/3, d→t 4/4.\n$G_f$ 에서: s→a(residual 3), s→b(1) 로 a, b 에 가고, b→d(residual 3) 로 d 에 간다. a→c, d→c, d→t 는 꽉 차서 forward residual 0, a→d 도 꽉 찼다. c 와 t 로 들어가는 길이 모두 막혀 S = {s, a, b, d}.\n이 S 가 min cut: S→T 간선 a→c 5 + d→c 3 + d→t 4 = 12 = max flow. T→S 방향 간선은 cut cost 에 넣지 않는다.",
+       "src": "기말 모의 1회 · 17강 p.38–41",
+       "wiki": "max-flow min-cut 증명 (cut 선 긋기)",
+       "tags": [
+        "mock",
+        "trace",
+        "min cut"
+       ],
+       "answer": "s, a, b, d",
+       "alts": [
+        "s,a,b,d",
+        "sabd",
+        "s a b d",
+        "s→a→b→d",
+        "s → a → b → d",
+        "a, b, d, s",
+        "a,b,d,s",
+        "abds"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockc-09",
+       "type": "sa",
+       "q": "Flow network (capacities): s→a 10, s→b 6, a→b 4, a→c 5, a→d 2, b→d 8, c→t 9, d→c 3, d→t 4.\nRun Edmonds-Karp (BFS in the residual graph; neighbors in alphabetical order).\n(a) What is the **first** augmenting path, and how much flow is pushed along it? (경로를 s-a-…-t 꼴로, 쉼표 뒤에 양)",
+       "explain": "BFS 는 **간선 수가 가장 적은** 경로를 준다. 길이 3 경로 후보 s-a-c-t, s-a-d-t, s-b-d-t 중 알파벳 순 BFS 가 먼저 찾는 것은 s-a-c-t. bottleneck = min(10, 5, 9) = **5**.\n이후: s-a-d-t (+2), s-b-d-t (+2), s-b-d-c-t (+3) → 12. 'bottleneck 이 가장 큰 경로' 를 고르는 게 아니다.",
+       "src": "기말 모의 1회 · 17강 Edmonds-Karp",
+       "wiki": "Edmonds-Karp",
+       "tags": [
+        "mock",
+        "trace",
+        "Edmonds-Karp"
+       ],
+       "answer": "s-a-c-t, 5",
+       "alts": [
+        "s-a-c-t,5",
+        "s→a→c→t, 5",
+        "s→a→c→t,5",
+        "sact, 5",
+        "s a c t, 5"
+       ],
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "umockc-10",
+       "type": "sa",
+       "q": "DAG edges: A→B, A→C, B→D, C→D, C→E, D→F, E→F.\nWhich of the following are valid topological orders?\n(1) A, B, C, D, E, F (2) A, C, E, B, D, F (3) A, B, D, C, E, F (4) A, C, B, E, D, F (5) C, A, B, D, E, F\n(a) Circle all that apply. No partial credit — do not circle an option you are not sure of. (번호 오름차순, 쉼표로: 예 1, 3)",
+       "explain": "| 후보 | 판정 | 근거 |\n|---|---|---|\n| (1) A,B,C,D,E,F | T | 모든 간선이 앞→뒤 |\n| (2) A,C,E,B,D,F | T | DFS(A, 알파벳 순) finish 내림차순 그대로 |\n| (3) A,B,D,C,E,F | F | C→D 인데 D 가 C 앞 |\n| (4) A,C,B,E,D,F | T | 모든 간선이 앞→뒤 |\n| (5) C,A,B,D,E,F | F | A→C 인데 C 가 A 앞 |\n판정법: 간선 7개를 하나씩 '꼬리가 머리보다 앞인가' 로 확인. 그림만 보고 첫인상으로 고르지 말 것(중간 1번 과잉 선택 유형).",
+       "src": "기말 모의 1회 · 9강 p.58",
+       "wiki": "topological ordering",
+       "tags": [
+        "mock",
+        "circle-all",
+        "topological"
+       ],
+       "answer": "1, 2, 4",
+       "alts": [
+        "1,2,4",
+        "124",
+        "1 2 4",
+        "1→2→4",
+        "1 → 2 → 4",
+        "(1)(2)(4)",
+        "(1),(2),(4)"
+       ],
+       "keyOnly": true
+      },
+      {
+       "id": "umockc-11",
+       "type": "sa",
+       "q": "DAG edges: A→B, A→C, B→D, C→D, C→E, D→F, E→F.\nRun DFS from A with the convention: start = currentTime, currentTime++ ; after each recursive child call currentTime++ ; finish = currentTime. Time starts at 0 and neighbors are visited in alphabetical order.\n(a) Give the finish times of A, B, C, D, E, F in this order. (쉼표로)",
+       "explain": "| 정점 | start | finish |\n|---|---|---|\n| A | 0 | 11 |\n| B | 1 | 6 |\n| C | 7 | 10 |\n| D | 2 | 5 |\n| E | 8 | 9 |\n| F | 3 | 4 |\nA→B→D→F 로 내려가 F 가 3/4, D 5, B 6 에 끝난다. C(7) 에서 D 는 이미 done 이라 E(8) 로 가고, F 도 done 이라 E 9, C 10, A 11. finish 내림차순 A, C, E, B, D, F 가 topological order.",
+       "src": "기말 모의 1회 · 9강 p.40–75",
+       "wiki": "start time과 finish time",
+       "tags": [
+        "mock",
+        "trace",
+        "DFS"
+       ],
+       "answer": "11, 6, 10, 5, 9, 4",
+       "alts": [
+        "11,6,10,5,9,4",
+        "11610594",
+        "11 6 10 5 9 4",
+        "11→6→10→5→9→4",
+        "11 → 6 → 10 → 5 → 9 → 4"
+       ],
+       "keyOnly": true,
+       "introCard": 0
+      }
+     ],
+     "intro": [
+      {
+       "title": "손 추적은 표로",
+       "body": "Dijkstra 는 '차례 · sure 된 정점 · 그 직후 d[·]' 표, Kruskal 은 '간선 · find 같음/다름 · 집합', Prim 은 'k[·]' 표, DFS 는 'start/finish' 표를 그리며 돌린다. 타이브레이크(알파벳 순)와 시각 규약(0 부터, 자식 호출 뒤 +1)을 문제에서 먼저 확인한다.",
+       "src": "9·11·15강 손 추적"
+      },
+      {
+       "title": "max flow 는 cut 으로 검산",
+       "body": "Ford-Fulkerson 이 끝나면 $G_f$ 에서 s 가 도달하는 집합 S 가 min cut 이다. S→T 간선 capacity 합이 flow 값과 같으면 둘 다 맞다. Edmonds-Karp 는 BFS 라 **간선 수가 가장 적은** augmenting path 를 고른다.",
+       "src": "17강"
+      }
+     ]
+    },
+    {
+     "id": "umockd",
+     "title": "D. 증명 · 서술",
+     "items": [
+      {
+       "id": "umockd-01",
+       "type": "essay",
+       "q": "Dijkstra's algorithm runs from $s$ on a directed graph with **non-negative** edge weights. $d[v]$ is the estimate kept by the algorithm and $d(s,v)$ is the true shortest distance. Call a vertex $v$ **good** if $d[v]=d(s,v)$.\nYou may use Claim 1: $d[v]\\ge d(s,v)$ for every $v$ at all times, and the fact that a sub-path of a shortest path is a shortest path.\n(a) Prove Claim 2: when a vertex $u$ is marked sure, $u$ is good. (영어로 증명, 귀류법)",
+       "explain": "채점 포인트 (교수 증명 p.45–50 순서): ① 귀류 가정 'u 가 good 이 아니다' ② z = u 앞의 **마지막 good**, z' = 그 다음 (z = s, z' = u 일 수 있음) ③ 사슬 $d[z]=d(s,z)\\le d(s,u)\\le d[u]$ 와 **각 부등식의 이유** — 음수 가정은 가운데 $d(s,z)\\le d(s,u)$ 하나에만 ④ 두 case.\n듀오 기록에서 가장 많이 틀린 문항(u11c-05, u11c-04)이 이 증명 순서와 '음수 가정이 쓰이는 부등식' 이었다. $d[z'] \\le d[z]+w(z,z')$ 는 relax 의 정의라 부호와 무관하다.",
+       "src": "기말 모의 1회 · 11강 p.40–50",
+       "wiki": "Dijkstra 정확성 증명",
+       "tags": [
+        "mock",
+        "proof",
+        "Dijkstra"
+       ],
+       "answer": "**Proof (by way of contradiction).** Suppose $u$ is about to be marked sure but $d[u] \\ne d(s,u)$, i.e. $u$ is not good. (Take $u$ to be the first such vertex, so every vertex already sure is good.)\nTake a shortest path $s \\rightsquigarrow u$. $s$ is good ($d[s]=0$). Let $z$ be the **last good vertex before $u$** on this path and $z'$ the vertex right after $z$ (possibly $z'=u$).\nThen $d[z] = d(s,z) \\le d(s,u) \\le d[u]$: the equality because $z$ is good, the first inequality because edge weights are **non-negative** (going further along the path cannot decrease the cost), the second by Claim 1.\n**Case $d[z] = d[u]$:** then all inequalities are equalities, so $d[u]=d(s,u)$ and $u$ is good — contradiction.\n**Case $d[z] < d[u]$:** $u$ has the smallest estimate among not-sure vertices, so $z$ must already be sure. When $z$ was marked sure, its neighbor $z'$ was updated: $d[z'] \\le d[z] + w(z,z') = d(s,z) + w(z,z') = d(s,z')$ (sub-path of a shortest path). With Claim 1, $d[z'] = d(s,z')$, so $z'$ is good. If $z'=u$ this contradicts $u$ not good; otherwise it contradicts the choice of $z$ as the last good vertex before $u$.\nBoth cases give a contradiction, so $u$ is good when it is marked sure. ∎",
+       "introCard": 0
+      },
+      {
+       "id": "umockd-02",
+       "type": "essay",
+       "q": "$G=(V,E)$ is a connected undirected graph with edge weights $w$. A **cut** $(A, V-A)$ respects an edge set $S$ if no edge of $S$ crosses it; a **light edge** is a crossing edge of minimum weight.\n(a) Prove the lemma: if $S$ is contained in some MST, the cut $(A,V-A)$ respects $S$, and $(u,v)$ is a light edge for the cut, then $S\\cup\\{(u,v)\\}$ is contained in some MST. (영어로)",
+       "explain": "가정 세 개가 증명의 어디에 쓰이는지가 채점 포인트(듀오 u15b-03 오답): **T 는 spanning tree** → (u,v) 를 더하면 cycle, **cut 이 S 를 respect** → 빼는 (x,y) 가 S 에 없다, **(u,v) 가 light** → $w(u,v)\\le w(x,y)$ 라 cost 가 안 는다. Huffman Lemma 1 과 같은 교환(exchange) 논증. 교수 11/12: 'Remember this well.'\nPrim 은 cut = (reached, 나머지), Kruskal 은 cut = (u 가 속한 tree, 나머지) 로 이 lemma 를 쓴다.",
+       "src": "기말 모의 1회 · 15강 p.16–23",
+       "wiki": "MST 보조정리",
+       "tags": [
+        "mock",
+        "proof",
+        "MST"
+       ],
+       "answer": "**Proof.** Let $T$ be an MST with $S \\subseteq T$. If $(u,v)\\in T$, then $S\\cup\\{(u,v)\\}\\subseteq T$ and we are done.\nOtherwise add $(u,v)$ to $T$. Since $T$ is a spanning tree, this creates exactly one **cycle**, and the cycle contains $(u,v)$, which crosses the cut. A cycle must cross the cut an even number of times, so the cycle has **another crossing edge $(x,y)$**.\nLet $T' = T - \\{(x,y)\\} + \\{(u,v)\\}$. Removing an edge of the cycle keeps the graph connected with $n-1$ edges, so $T'$ is a spanning tree.\nBecause $(u,v)$ is light, $w(u,v)\\le w(x,y)$, hence $w(T')\\le w(T)$; since $T$ is an MST, $T'$ is also an MST.\nBecause the cut respects $S$, the crossing edge $(x,y)$ is **not in $S$**, so $S \\subseteq T'$. Therefore $S\\cup\\{(u,v)\\} \\subseteq T'$, an MST. ∎",
+       "introCard": 0
+      },
+      {
+       "id": "umockd-03",
+       "type": "essay",
+       "q": "Bellman-Ford* on a directed graph with $n$ vertices (negative weights allowed) computes $d^{(0)}[s]=0$, $d^{(0)}[v]=\\infty$ for $v\\ne s$, and for $i\\ge 0$: $d^{(i+1)}[v] = \\min\\big(d^{(i)}[v],\\ \\min_{u:(u,v)\\in E}\\{d^{(i)}[u]+w(u,v)\\}\\big)$.\n(a) Prove by induction on $i$ that $d^{(i)}[v]$ equals the minimum cost of an $s\\rightsquigarrow v$ path with **at most $i$ edges** (∞ if none). Then explain why $d^{(n-1)}[v]=d(s,v)$ when there is no negative cycle. (IH / Base / Step / Conclusion 4칸)",
+       "explain": "중간고사 4번(치환법 0/5) 감점 원인이 IH 형식이었다 — IH 는 결론과 같은 문장이 아니라 'i 에 대해 성립한다고 가정', step 은 i → i+1 을 **식의 두 경우(i 개 이하 / 마지막 간선 (u,v))** 로 나눠 보인다. 이것이 'BF = DP' 의 optimal substructure. 듀오 기록 'Bellman-Ford 는 DP' 레슨 56%.\nDijkstra Claim 1 과 달리 어디에도 '음수 아님' 을 쓰지 않는다 → 음수 간선 OK. 단 negative cycle 이 있으면 simple path 논증이 깨지고, $d^{(n-1)}\\ne d^{(n)}$ 으로 검출한다.",
+       "src": "기말 모의 1회 · 11강 p.70–80 · 12강",
+       "wiki": "Bellman-Ford 정확성 증명",
+       "tags": [
+        "mock",
+        "proof",
+        "Bellman-Ford",
+        "DP"
+       ],
+       "answer": "**IH:** for a fixed $i\\ge 0$, $d^{(i)}[v]$ = min cost of an $s\\rightsquigarrow v$ path with at most $i$ edges, for every $v$.\n**Base ($i=0$):** the only path with 0 edges is the empty path at $s$, cost 0; no other vertex is reachable with 0 edges, so the value is $\\infty$. This matches $d^{(0)}$.\n**Step:** consider a min-cost $s\\rightsquigarrow v$ path $P$ with at most $i+1$ edges. Either $P$ has at most $i$ edges — its cost is $d^{(i)}[v]$ by IH — or it has exactly $i+1$ edges and its last edge is some $(u,v)$; the prefix $s\\rightsquigarrow u$ has at most $i$ edges, so its cost is at least $d^{(i)}[u]$ (IH), and the best choice of prefix gives $d^{(i)}[u]+w(u,v)$. The update takes the minimum over exactly these options, so $d^{(i+1)}[v]$ is the min cost with at most $i+1$ edges.\n**Conclusion:** by induction the claim holds for all $i$. If there is no negative cycle, some shortest path is simple, so it uses at most $n-1$ edges; hence $d^{(n-1)}[v] = d(s,v)$. (Non-negativity is never used.) ∎",
+       "introCard": 0
+      },
+      {
+       "id": "umockd-04",
+       "type": "essay",
+       "q": "INDEPENDENT-SET $= \\{\\langle G,k\\rangle :$ undirected graph $G$ has a set of $k$ vertices, no two of which are joined by an edge$\\}$. You may use that CLIQUE $=\\{\\langle G,k\\rangle : G$ has a clique of size $k\\}$ is NP-complete.\n(a) Prove that INDEPENDENT-SET is NP-complete. (영어로, 두 단계)",
+       "explain": "교수가 마지막 수업에서 '이것만은 알아라' 고 한 레시피: (1) **verification 이 다항** → NP, (2) **알려진 NP-complete 하나 → 새 문제** 로 다항 변환(yes⇔yes 양방향). 듀오 'NP-complete 증명 레시피 · SAT' 레슨 46% 로 가장 낮았다.\n흔한 감점: 방향을 거꾸로(INDEPENDENT-SET ≤p CLIQUE) 쓰기, 변환이 다항 시간이라는 문장 빠뜨리기, ⇒ 한쪽만 보이기, (1) 을 '풀 수 있다' 로 쓰기(검증이지 풀이가 아니다).",
+       "src": "기말 모의 1회 · 18강 · 19강 p.45–47",
+       "wiki": "NP-complete 증명 레시피",
+       "tags": [
+        "mock",
+        "proof",
+        "NPC",
+        "reduction"
+       ],
+       "answer": "**(1) INDEPENDENT-SET ∈ NP.** Certificate: a set $S$ of vertices. Verifier: check $|S| = k$ and, for every pair $u,v\\in S$, check $(u,v)\\notin E$. That is $\\binom{k}{2}=O(n^2)$ pair checks, polynomial in the input size.\n**(2) NP-hard: CLIQUE $\\le_p$ INDEPENDENT-SET.** Given $\\langle G,k\\rangle$ with $G=(V,E)$, output $\\langle \\bar G, k\\rangle$ where $\\bar G=(V,\\bar E)$ is the **complement**: $(u,v)\\in\\bar E \\iff (u,v)\\notin E$ for $u\\ne v$. Building $\\bar G$ takes $O(n^2)$ time.\nCorrectness: a set $S$ is a clique in $G$ ⇔ every pair in $S$ is an edge of $G$ ⇔ no pair in $S$ is an edge of $\\bar G$ ⇔ $S$ is an independent set in $\\bar G$. So $\\langle G,k\\rangle\\in$ CLIQUE ⇔ $\\langle\\bar G,k\\rangle\\in$ INDEPENDENT-SET (yes → yes, no → no).\nSince CLIQUE is NP-complete, every $A\\in NP$ satisfies $A\\le_p$ CLIQUE $\\le_p$ INDEPENDENT-SET, so INDEPENDENT-SET is NP-hard. With (1), it is **NP-complete**. ∎",
+       "introCard": 1
+      },
+      {
+       "id": "umockd-05",
+       "type": "essay",
+       "q": "Students $x_1,\\dots,x_p$ and clubs $y_1,\\dots,y_q$; student $x_i$ may join club $y_j$ only if $(x_i,y_j)\\in A$ (the allowed pairs). Each student joins at most one club and each club takes at most one student. We want the maximum number of (student, club) assignments, i.e. a maximum bipartite matching.\n(a) Describe a flow network whose maximum flow value equals the size of a maximum matching, and argue why they are equal. (영어로)",
+       "explain": "교수 슬라이드 p.70 의 1–5 단계 순서: ① capacity 가 모두 1 인 정수라 flow 도 0/1(integrality) ② in = out 이라 학생·동아리마다 0 또는 1 ③ 그래서 flow 1 인 간선이 matching ④ 반대로 matching 은 flow 를 준다 ⑤ value = 크기 → max flow = maximum matching. 듀오 u17c-08(이 순서) 2/2 오답.\n가운데 간선 capacity 는 ∞ 로 둬도 답은 같다(학생 쪽 1 이 막아 준다). 방향 s→학생→동아리→t 를 반대로 그리지 말 것.",
+       "src": "기말 모의 1회 · 17강 p.66–72",
+       "wiki": "maximum bipartite matching",
+       "tags": [
+        "mock",
+        "proof",
+        "matching"
+       ],
+       "answer": "**Network:** add a source $s$ and a sink $t$. Edges $s\\to x_i$ with capacity 1 for every student, $x_i\\to y_j$ with capacity 1 for every allowed pair $(x_i,y_j)\\in A$, and $y_j\\to t$ with capacity 1 for every club.\n**Matching → flow:** for a matching $M$, send 1 unit along $s\\to x_i\\to y_j\\to t$ for each $(x_i,y_j)\\in M$. Capacities and conservation hold because each student and club appears at most once, so value $=|M|$. Hence max flow $\\ge$ max matching.\n**Flow → matching:** all capacities are integers, so Ford-Fulkerson returns an **integer** max flow; every edge carries 0 or 1. By conservation (stuff in = stuff out), student $x_i$ receives at most 1 from $s$, so at most one edge $x_i\\to y_j$ carries flow; club $y_j$ sends at most 1 to $t$, so at most one edge enters it with flow. The middle edges with flow 1 form a matching whose size equals the flow value. Hence max matching $\\ge$ max flow.\nTherefore max flow = maximum matching. Ford-Fulkerson runs at most $\\min(p,q)$ augmentations, $O(\\min(p,q)\\cdot(n+m))$ time. ∎",
+       "introCard": 2
+      }
+     ],
+     "intro": [
+      {
+       "title": "증명은 뼈대부터",
+       "body": "귀납: IH(i 에 대해 가정) / Base / Step(i→i+1, 경우 나누기) / Conclusion. 귀류(Dijkstra Claim 2): 가정 → z, z' 정의 → 부등식 사슬과 **각 부등식의 이유** → 두 case. 교환 논증(MST lemma): 더하면 cycle → cut 을 건너는 다른 간선 → 바꿔도 cost 가 안 는다.",
+       "src": "11·15강 증명"
+      },
+      {
+       "title": "NP-complete 증명 두 단계",
+       "body": "(1) certificate 를 받아 다항 시간에 **검증** → NP. (2) **알려진 NP-complete A → 새 문제 B** 로 다항 변환 f, A 가 yes ⇔ B(f(x)) 가 yes 를 **양방향**으로. 방향이 반대면 0점.",
+       "src": "18강"
+      },
+      {
+       "title": "matching = max flow",
+       "body": "s→학생(1), 학생→동아리(허용 쌍, 1), 동아리→t(1). capacity 가 정수라 정수 max flow(0/1) → in = out 이라 각 정점에 flow 1 이 최대 하나 → flow 1 인 가운데 간선이 matching, 크기 = flow 값.",
+       "src": "17강 p.70"
+      }
+     ]
+    },
+    {
+     "id": "umocke",
+     "title": "E. HW 재출제형 (HW3·HW4)",
+     "items": [
+      {
+       "id": "umocke-01",
+       "type": "num",
+       "q": "Dominoes $1,\\dots,9$. A one-way connection $u\\to v$ means that when $u$ falls, $v$ also falls (and the chain continues). Connections: 1→2, 2→3, 3→1, 3→4, 4→5, 5→4, 6→5, 7→8, 8→7, 7→6. Domino 9 has no connections.\n(a) What is the minimum number of dominoes we must push by hand so that **all** dominoes fall? (정수)",
+       "explain": "SCC 로 묶으면 {1,2,3}, {4,5}, {6}, {7,8}, {9}. SCC 안에서는 하나만 넘어지면 전부 넘어진다. SCC graph(DAG)에서 {1,2,3}→{4,5}, {6}→{4,5}, {7,8}→{6}.\n들어오는 간선이 없는 **source SCC** 는 밖에서 넘어뜨려 줄 수 없으니 반드시 하나씩 손으로 밀어야 하고, source 마다 하나씩 밀면 DAG 이므로 나머지는 모두 넘어진다 → source SCC 개수 = {1,2,3}, {7,8}, {9} = **3**.\n(9 번처럼 연결 없는 도미노도 SCC 하나, source 다.) HW3 Problem 5 의 핵심: SCC 알고리즘 + condensation 의 in-degree 0 개수, $O(n+m)$.",
+       "src": "기말 모의 1회 · HW3 P5 · 10강",
+       "wiki": "SCC graph",
+       "tags": [
+        "mock",
+        "HW",
+        "SCC"
+       ],
+       "answer": 3,
+       "tol": 0,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocke-02",
+       "type": "num",
+       "q": "Cities 1–4 are joined by one-way roads with travel times: 1→2 4, 2→1 2, 1→3 1, 3→2 2, 2→4 6, 4→3 1, 3→1 5, 4→1 7. The student living in each city $i\\ne 2$ travels to the event city $X=2$ by a fastest route and later returns home by a fastest route.\n(a) What is the largest round-trip time among these students? (정수)",
+       "explain": "돌아오는 길 $X\\to i$ 는 G 에서 X 부터 Dijkstra 한 번: 1: 2, 3: 3, 4: 6.\n가는 길 $i\\to X$ 는 정점마다 Dijkstra 를 돌리지 않고, **간선을 모두 뒤집은 $G^T$ 에서 X 부터 Dijkstra 한 번**: 1: 3, 3: 2, 4: 3 ($G^T$ 의 X→i 경로 = G 의 i→X 경로).\n왕복: 1: 3+2=5, 3: 2+3=5, 4: 3+6=9 → 최대 **9** (도시 4).\nG 쪽 결과만 두 배 하면 12 가 나와 틀린다(4→2 는 4→3→2 = 3 이지만 2→4 는 6). HW3 Problem 3: Dijkstra 2번, $O((n+m)\\log n)$.",
+       "src": "기말 모의 1회 · HW3 P3 · 11강",
+       "wiki": "Dijkstra",
+       "tags": [
+        "mock",
+        "HW",
+        "Dijkstra",
+        "G^T"
+       ],
+       "answer": 9,
+       "tol": 0,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocke-03",
+       "type": "num",
+       "q": "Six tasks with durations: task 1: 3, task 2: 2, task 3: 4, task 4: 6, task 5: 1, task 6: 5. Prerequisites ($a\\to b$ means $b$ can start only after $a$ finishes): 1→3, 2→3, 1→4, 3→5, 4→5, 4→6. Tasks without prerequisites start at time 0 and any number of tasks can run at the same time.\n(a) What is the earliest time at which all tasks are finished? (정수)",
+       "explain": "DAG 의 topological order(1,2,3,4,5,6)로 '끝나는 시각 = 선행 작업 끝나는 시각의 최댓값 + 내 시간' 을 채운다.\n| 작업 | 선행 | 끝나는 시각 |\n|---|---|---|\n| 1 | — | 3 |\n| 2 | — | 2 |\n| 3 | 1, 2 | 7 |\n| 4 | 1 | 9 |\n| 5 | 3, 4 | 10 |\n| 6 | 4 | 14 |\n최댓값 **14** (경로 1→4→6 = 3 + 6 + 5, critical path). 정점 가중치 DAG 의 **longest path** 이고, DAG 라서 DP 로 $O(n+m)$ 에 풀린다(일반 그래프의 longest simple path 는 NP-complete). HW3 Problem 4.",
+       "src": "기말 모의 1회 · HW3 P4 · 9강 topological sort · 12강",
+       "wiki": "topological sort",
+       "tags": [
+        "mock",
+        "HW",
+        "DAG",
+        "DP"
+       ],
+       "answer": 14,
+       "tol": 0,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocke-04",
+       "type": "num",
+       "q": "There are 6 data blocks of sizes 1, 2, 3, 5, 8, 9. One operation merges **either two or three** existing blocks into one block whose size is their sum, and costs that sum. Merged blocks can be merged again.\n(a) What is the minimum total cost to merge all blocks into one? (정수)",
+       "explain": "Huffman 의 3진(ternary) 버전이다. 3개씩 합치면 블록 수가 2씩 줄어 6 → 4 → 2 → 1 처럼 마지막에 **2개 병합**이 큰 값에서 일어난다. 2개 병합은 **처음 한 번, 가장 작은 두 개**로 해야 한다(블록 수가 짝수일 때).\n1+2 = 3 (비용 3) → {3,3,5,8,9}: 3+3+5 = 11 (11) → {8,9,11}: 28 (28). 합 **42**.\n처음부터 3개씩 묶으면 1+2+3 = 6, 5+6+8 = 19, 9+19 = 28 → 53. 2개씩만 묶는 보통 Huffman 은 더 비싸다. 정당성은 Huffman Lemma 1 과 같은 swap 논증(가장 작은 것들을 가장 깊은 곳에). HW4 Problem 2 예제(2 3 4 7 8 10 → 55)와 같은 원리. brute force 로 확인.",
+       "src": "기말 모의 1회 · HW4 P2 · 14강 Huffman",
+       "wiki": "Huffman coding",
+       "tags": [
+        "mock",
+        "HW",
+        "greedy",
+        "Huffman"
+       ],
+       "answer": 42,
+       "tol": 0,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "umocke-05",
+       "type": "essay",
+       "q": "$N$ servers are joined by $M$ undirected links. Some servers are infected, some are protected. Disabling server $v$ costs $c_v$ (it removes the server and all its links); disabling link $e$ costs $c_e$. Infected and protected servers cannot be disabled. We want the minimum total cost so that no infected server can reach any protected server.\n(a) Reduce this problem to a maximum flow / minimum $s$–$t$ cut computation. Describe the network and justify why its min cut is the answer. (영어로)",
+       "explain": "HW4 Problem 4 의 두 장치: ① **vertex splitting** — 정점 비용은 간선이 아니라 정점에 있으니 $v_{in}\\to v_{out}$ 간선 하나로 바꿔 cut 이 정점을 '자를' 수 있게 한다 ② **super source/sink** — 감염 서버 여러 개, 보호 서버 여러 개를 s, t 하나로 묶고 ∞ 로 잇는다. 무향 링크는 양방향 간선 두 개(한 쪽만 cut 에 들어간다 — cut 은 S→T 방향만 센다).\n같은 두 서버 사이 링크가 여러 개면 capacity 를 합쳐도 된다(각각 끊어야 하므로). 핵심 문장: 'blocking set ⇔ s–t cut, 비용이 같다' → max-flow min-cut.",
+       "src": "기말 모의 1회 · HW4 P4 · 17강",
+       "wiki": "max-flow min-cut theorem",
+       "tags": [
+        "mock",
+        "HW",
+        "min cut",
+        "reduction"
+       ],
+       "answer": "**Network.** Split every server $v$ into $v_{in}$ and $v_{out}$ with an edge $v_{in}\\to v_{out}$ of capacity $c_v$ (capacity $\\infty$ if $v$ cannot be disabled). For every undirected link $e=\\{u,v\\}$ add two directed edges $u_{out}\\to v_{in}$ and $v_{out}\\to u_{in}$, each of capacity $c_e$. Add a super source $s$ with edges $s\\to v_{in}$ of capacity $\\infty$ for every infected $v$, and a super sink $t$ with edges $v_{out}\\to t$ of capacity $\\infty$ for every protected $v$.\n**Why.** Every infection path from an infected to a protected server becomes an $s\\rightsquigarrow t$ path, and it must pass through the server edges and link edges it uses. A finite $s$–$t$ cut therefore corresponds to a set of servers/links whose removal blocks every infection path, with the same cost; conversely, any blocking set of servers/links gives an $s$–$t$ cut of that cost (take $S$ = vertices still reachable from $s$). ∞ edges can never be cut, so infected/protected servers are never disabled.\nSo the answer = min $s$–$t$ cut = max flow (max-flow min-cut theorem), computed with Ford-Fulkerson / Edmonds-Karp.",
+       "introCard": 0
+      }
+     ],
+     "intro": [
+      {
+       "title": "HW 는 그대로 다시 나온다",
+       "body": "2026 중간 5번이 HW2 2번 재출제였고 만점이었다. HW3: bipartite(P1), topological sort(P2), $G^T$ 에서 Dijkstra(P3), DAG longest path(P4), SCC source 개수(P5). HW4: LCS(P1), 2·3개 병합 Huffman(P2), office super node Kruskal(P3), vertex splitting min cut(P4).",
+       "src": "HW3·HW4"
+      }
+     ]
+    }
+   ],
+   "focus": true
   }
  ]
 }
